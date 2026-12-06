@@ -9,7 +9,23 @@
 </head>
 <body>
 
- 
+  <aside class="menu-lateral">
+    <a class="logo" href="index.html" th:href="@{/}">Respira y Sigue</a>
+
+    <nav>
+      <a href="index.html" th:href="@{/}">🏠 Inicio</a>
+      <a href="ejercicios.html" th:href="@{/ejercicios}">🫁 Ejercicios</a>
+      <a href="recursos.html" th:href="@{/recursos}">📖 Recursos</a>
+      <a href="#" th:href="@{/recordatorios}">⏰ Recordatorios</a>
+      <a href="#" th:href="@{/test-emocional}">📝 Test emocional</a>
+      <a href="ayuda.html" th:href="@{/ayuda}" class="active">💙 Ayuda</a>
+      <a href="#" th:href="@{/perfil}">👤 Perfil</a>
+    </nav>
+
+    <form th:if="${usuario != null}" th:action="@{/logout}" method="post">
+      <button type="submit" class="btn-salir">Cerrar sesión</button>
+    </form>
+  </aside>
 
   <main class="contenido">
 
