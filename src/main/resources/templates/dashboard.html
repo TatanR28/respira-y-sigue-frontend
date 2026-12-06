@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel · Respira y Sigue</title>
+  <link rel="stylesheet" href="../static/css/Dashboard.css" th:href="@{/css/Dashboard.css}">
+</head>
+<body>
+  <div class="layout">
+
+    <!-- MENÚ LATERAL: reemplázalo por el menú listo (class="active" en Panel) -->
+    <aside class="menu">
+      <a class="menu-logo" href="index.html" th:href="@{/}">Respira y Sigue</a>
+      <nav>
+        <a class="active" href="dashboard.html" th:href="@{/dashboard}">🏠 Panel</a>
+        <a href="#" th:href="@{/ejercicios}">🌬️ Ejercicios</a>
+        <a href="#" th:href="@{/recursos}">📖 Recursos</a>
+        <a href="recordatorios.html" th:href="@{/recordatorios}">⏰ Recordatorios</a>
+        <a href="#" th:href="@{/test-emocional}">📝 Test emocional</a>
+        <a href="perfil.html" th:href="@{/perfil}">👤 Perfil</a>
+      </nav>
+    </aside>
+
+    <main class="contenido">
+      <h1>Hola, <span th:text="${usuario.name}">Ana</span></h1>
+      <p class="frase" th:text="${frase}">Respira. Estás exactamente donde necesitas estar.</p>
+
+      <!-- Progreso semanal -->
+      <section class="tarjeta">
+        <h2>Tu semana</h2>
+        <p>
+          <span th:text="${ejerciciosSemana}">3</span> de
+          <span th:text="${metaSemanal}">5</span> ejercicios
+        </p>
+        <div class="barra">
+          <div class="barra-relleno" style="width: 60%" th:style="'width:' + ${progreso} + '%'"></div>
+        </div>
+      </section>
+
+      <div class="rejilla">
+        <!-- Ánimo de hoy (reemplaza al selector de ánimo) -->
+        <!-- ASUMIDO: variable ${animoHoy} (número 1 a 5) -->
+        <section class="tarjeta">
+          <h2>Tu ánimo de hoy</h2>
+          <p class="grande">Tu ánimo de hoy: <strong><span th:text="${animoHoy}">4</span> de 5</strong></p>
+        </section>
+
+        <!-- Racha -->
+        <!-- ASUMIDO: variable ${racha} (número de días) -->
+        <section class="tarjeta">
+          <h2>Racha</h2>
+          <p class="grande">🔥 <span th:text="${racha}">3</span> días seguidos</p>
+        </section>
+
+        <!-- Ejercicio sugerido -->
+        <a class="tarjeta enlace" href="#" th:if="${sugerencia}" th:href="${sugerencia.url}">
+          <h2>Te recomendamos</h2>
+          <p class="grande" th:text="${sugerencia.titulo}">Respiración 4-7-8</p>
+        </a>
+
+        <!-- Próximo recordatorio -->
+        <section class="tarjeta" th:if="${proximoRecordatorio}">
+          <h2>Próximo recordatorio</h2>
+          <p class="grande">
+            <span th:text="${proximoRecordatorio.icono}">⏰</span>
+            <span th:text="${proximoRecordatorio.titulo}">Respirar</span>
+          </p>
+          <p class="hora" th:text="${proximoRecordatorio.hora}">07:30</p>
+        </section>
+      </div>
+
+      <!-- Gráfica de 7 barras (opcional) -->
+      <section class="tarjeta">
+        <h2>Últimos 7 días</h2>
+        <div class="grafica">
+          <div class="col" th:each="d : ${historial}">
+            <div class="col-barra" style="height: 60%" th:style="'height:' + ${d.valor * 20} + '%'"></div>
+            <span class="col-dia" th:text="${d.dia}">Lun</span>
+          </div>
+          <!-- Datos de ejemplo para el doble clic (Thymeleaf los quita al correr) -->
+          <th:block th:remove="all">
+            <div class="col"><div class="col-barra" style="height:40%"></div><span class="col-dia">Mar</span></div>
+            <div class="col"><div class="col-barra" style="height:80%"></div><span class="col-dia">Mié</span></div>
+            <div class="col"><div class="col-barra" style="height:60%"></div><span class="col-dia">Jue</span></div>
+            <div class="col"><div class="col-barra" style="height:100%"></div><span class="col-dia">Vie</span></div>
