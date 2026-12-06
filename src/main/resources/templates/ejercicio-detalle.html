@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ejercicio · Respira y Sigue</title>
+  <link rel="stylesheet" href="../static/css/estilos.css" th:href="@{/css/estilos.css}">
+  <link rel="stylesheet" href="../static/css/Ejercicios.css" th:href="@{/css/Ejercicios.css}">
+</head>
+<body>
+
+ 
+
+  <main class="contenido">
+
+    <a class="volver" href="ejercicios.html" th:href="@{/ejercicios}">← Volver a ejercicios</a>
+
+    
+    <p class="alerta alerta-exito" style="display:none"
+       th:if="${mensaje != null}" th:style="'display:block'"
+       th:text="${mensaje}">Ejercicio completado</p>
+    <p class="alerta alerta-error" style="display:none"
+       th:if="${error != null}" th:style="'display:block'"
+       th:text="${error}">Ocurrió un error</p>
+
+    <article class="detalle">
+      <h1 th:text="${ejercicio.titulo}">Respiración 4-7-8</h1>
+      <p class="categoria" th:text="${ejercicio.categoria}">Respiración</p>
+
+      <p class="duracion" th:if="${ejercicio.duracionMinutos}">
+        ⏱ <span th:text="${ejercicio.duracionMinutos}">5</span> minutos
+      </p>
+
+      <p class="descripcion" th:text="${ejercicio.descripcion}">Técnica para calmar la mente y conciliar el sueño.</p>
+
+      <h2>Instrucciones</h2>
+      <p class="instrucciones" th:text="${ejercicio.instrucciones}">Inhala 4 segundos, sostén 7 y exhala 8.</p>
+
+      
+      <div class="circulo-respira" aria-hidden="true"></div>
+    </article>
+
+    
+    <section class="completar">
+      <h2>¿Terminaste?</h2>
+      <form action="ejercicios.html" th:action="@{/ejercicios/{id}/completar(id=${ejercicio.id})}" method="post">
+
+        <label for="animo_despues">¿Cómo te sientes ahora?</label>
+        <select name="animo_despues" id="animo_despues" required>
+          <option value="1">😔 Muy mal</option>
+          <option value="2">😕 Mal</option>
+          <option value="3" selected>😐 Normal</option>
+          <option value="4">🙂 Bien</option>
+          <option value="5">😁 Muy bien</option>
+        </select>
+
+        <label for="minutos">¿Cuántos minutos practicaste?</label>
+        <input type="number" name="minutos" id="minutos" min="1" max="120"
+               value="5" th:value="${ejercicio.duracionMinutos}" required>
+
+        <button type="submit" class="btn">Marcar como completado</button>
+      </form>
+    </section>
+
+  </main>
+</body>
+</html>
