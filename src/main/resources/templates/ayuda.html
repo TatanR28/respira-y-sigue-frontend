@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ayuda · Respira y Sigue</title>
+  <link rel="stylesheet" href="../static/css/estilos.css" th:href="@{/css/estilos.css}">
+  <link rel="stylesheet" href="../static/css/ayuda.css" th:href="@{/css/ayuda.css}">
+</head>
+<body>
+
+ 
+
+  <main class="contenido">
+
+    <section class="intro-ayuda">
+      <h1>¿Necesitas hablar con alguien? 💙</h1>
+      <p>No estás solo. Estas líneas son gratuitas y atienden las 24 horas.</p>
+    </section>
+
+  
+    <p class="alerta alerta-error" style="display:none"
+       th:if="${error != null}" th:style="'display:block'"
+       th:text="${error}">Ocurrió un error</p>
+
+    
+    <section class="lineas-ayuda">
+
+      
+      <article class="linea" th:each="l : ${lineas}">
+        <h2 th:text="${l.nombre}">Línea 106</h2>
+        <p th:text="${l.descripcion}">Apoyo emocional y orientación en salud mental.</p>
+
+        <a class="btn-llamar" href="tel:106"
+           th:href="'tel:' + ${l.telefono}">
+          📞 Llamar al <span th:text="${l.telefono}">106</span>
+        </a>
+
+        <a class="enlace-linea" href="#" th:if="${l.url != null}"
+           th:href="${l.url}" target="_blank" rel="noopener">Más información</a>
+      </article>
+
+      
+      <article class="linea" th:if="${lineas == null or #lists.isEmpty(lineas)}">
+        <h2>Línea 106</h2>
+        <p>Apoyo emocional y orientación en salud mental.</p>
+        <a class="btn-llamar" href="tel:106">📞 Llamar al 106</a>
+      </article>
+
+    </section>
+
+    <p class="aviso">Esta app no reemplaza la atención de un profesional de salud mental.</p>
+
+  </main>
+</body>
+</html>
