@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restablecer contraseña · Respira y Sigue</title>
+  <link rel="stylesheet" href="../static/css/login.css" th:href="@{/css/login.css}">
+</head>
+<body class="auth">
+  <main class="auth-card">
+    <h1>Restablecer contraseña</h1>
+
+    <ul class="alerta alerta-error" th:if="${errores != null and !errores.isEmpty()}">
+      <li th:each="e : ${errores}" th:text="${e}">Las contraseñas no coinciden.</li>
+    </ul>
+
+    <form th:action="@{/restablecer}" action="#" method="post">
+      <!-- Campos ocultos: no pueden faltar -->
+      <input type="hidden" name="token" th:value="${token}" value="">
+      <input type="hidden" name="email" th:value="${email}" value="">
+
+      <label for="password">Nueva contraseña</label>
+      <input type="password" id="password" name="password" minlength="8" required autocomplete="new-password">
+
+      <label for="password_confirmation">Confirmar contraseña</label>
+      <input type="password" id="password_confirmation" name="password_confirmation" minlength="8" required autocomplete="new-password">
+
+      <button type="submit">Cambiar contraseña</button>
+    </form>
+
+    <p class="enlaces">
+      <a href="login.html" th:href="@{/login}">Volver</a>
+    </p>
+  </main>
+</body>
+</html>
