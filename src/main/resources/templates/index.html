@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Respira y Sigue</title>
+  <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}">
+</head>
+<body>
+
+ 
+  <header class="encabezado">
+    <a class="logo" href="#" th:href="@{/}">Respira y Sigue</a>
+    <nav>
+      <a href="#" th:href="@{/login}" th:if="${usuario == null}">Iniciar sesión</a>
+      <a href="#" th:href="@{/registro}" th:if="${usuario == null}">Registrarse</a>
+      <form th:if="${usuario != null}" th:action="@{/logout}" method="post">
+        <button type="submit" class="btn-enlace">Cerrar sesión</button>
+      </form>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+
+   
+    <section class="bienvenida">
+      <img src="../static/imagenes/home.png" th:src="@{/imagenes/home.png}" alt="Bienestar emocional">
+      <h1>Bienestar emocional</h1>
+      <p class="frase" th:text="${frase}">Respira. Estás exactamente donde necesitas estar.</p>
+    </section>
+
+    
+    <p class="alerta alerta-exito" th:if="${mensaje != null}" th:text="${mensaje}">Guardado correctamente</p>
+    <p class="alerta alerta-error" th:if="${error != null}" th:text="${error}">Ocurrió un error</p>
+
+   
+    <section class="animo">
+      <h2>¿Cómo te sientes hoy?</h2>
+
+      <form th:action="@{/animo}" method="post">
+        <div class="caritas">
+          <input type="radio" name="valor" id="animo1" value="1" th:checked="${animoHoy == 1}">
+          <label for="animo1"><span>😔</span><small>Muy mal</small></label>
+
+          <input type="radio" name="valor" id="animo2" value="2" th:checked="${animoHoy == 2}">
+          <label for="animo2"><span>😕</span><small>Mal</small></label>
+
+          <input type="radio" name="valor" id="animo3" value="3" th:checked="${animoHoy == 3}">
+          <label for="animo3"><span>😐</span><small>Normal</small></label>
+
+          <input type="radio" name="valor" id="animo4" value="4" th:checked="${animoHoy == 4}">
+          <label for="animo4"><span>🙂</span><small>Bien</small></label>
+
+          <input type="radio" name="valor" id="animo5" value="5" th:checked="${animoHoy == 5}">
+          <label for="animo5"><span>😁</span><small>Muy bien</small></label>
+        </div>
+
+        <textarea name="nota" rows="3"
+                  placeholder="¿Quieres contarnos por qué? (opcional)"
+                  th:text="${viejo != null ? viejo['nota'] : ''}"></textarea>
+
+        <button type="submit" class="btn">Guardar</button>
+      </form>
+
+     
+      <div class="resultado" th:if="${resultado != null}">
+        <p th:text="${resultado.mensaje}">Gracias por contarnos.</p>
+        <p>
+          Hacer ahora:
+          <a href="#" th:href="${resultado.sugerencia.url}"
+             th:text="${resultado.sugerencia.titulo}">Respiración 4-7-8</a>
+        </p>
+      </div>
+    </section>
+
+    
+    <section class="tarjetas">
+      <a class="tarjeta" href="#" th:href="@{/ejercicios}">
+        <span class="icono">🌬️</span>
+        <h3>Respiración</h3>
+        <p>Ejercicios guiados para calmarte.</p>
+      </a>
+      <a class="tarjeta" href="#" th:href="@{/recursos}">
+        <span class="icono">📖</span>
+        <h3>Lecturas</h3>
+        <p>Artículos y videos de apoyo.</p>
+      </a>
+      <a class="tarjeta" href="#" th:href="@{/recordatorios}">
+        <span class="icono">⏰</span>
+        <h3>Recordatorios</h3>
+        <p>Crea pausas a lo largo del día.</p>
+      </a>
+      <a class="tarjeta" href="#" th:href="@{/test-emocional}">
+        <span class="icono">📝</span>
+        <h3>Test emocional</h3>
+        <p>Conoce cómo te sientes.</p>
+      </a>
+    </section>
+
+  </main>
+</body>
+</html>
