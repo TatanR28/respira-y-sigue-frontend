@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recurso · Respira y Sigue</title>
+  <link rel="stylesheet" href="../static/css/estilos.css" th:href="@{/css/estilos.css}">
+  <link rel="stylesheet" href="../static/css/Recursos.css" th:href="@{/css/Recursos.css}">
+</head>
+<body>
+
+ 
+
+  <main class="contenido">
+
+    <a class="volver" href="recursos.html" th:href="@{/recursos}">← Volver a recursos</a>
+
+   
+    <p class="alerta alerta-exito" style="display:none"
+       th:if="${mensaje != null}" th:style="'display:block'"
+       th:text="${mensaje}">Guardado correctamente</p>
+    <p class="alerta alerta-error" style="display:none"
+       th:if="${error != null}" th:style="'display:block'"
+       th:text="${error}">Ocurrió un error</p>
+
+    <article class="detalle">
+      <span class="icono" th:text="${recurso.icono}">📄</span>
+      <h1 th:text="${recurso.titulo}">Guía de respiración consciente</h1>
+      <p class="tipo" th:text="${recurso.tipo}">Artículo</p>
+      <p class="descripcion" th:text="${recurso.descripcion}">Aprende a respirar mejor en cinco pasos sencillos.</p>
+
+      
+      <div class="contenido-recurso" th:if="${recurso.contenido != null}">
+        <p th:text="${recurso.contenido}">Texto del artículo… Respira profundo, cuenta hasta cuatro y suelta el aire despacio.</p>
+      </div>
+
+    
+      <p class="enlace" th:if="${recurso.url != null}">
+        <a class="btn" href="#" th:href="${recurso.url}" target="_blank" rel="noopener">Abrir enlace</a>
+      </p>
+
+      
+      <div class="video" style="display:none"
+           th:if="${recurso.embedUrl != null}" th:style="'display:block'">
+        <iframe th:src="${recurso.embedUrl}" width="560" height="315"
+                title="Video del recurso" allowfullscreen></iframe>
+      </div>
+    </article>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recursos · Respira y Sigue</title>
+  <link rel="stylesheet" href="../static/css/estilos.css" th:href="@{/css/estilos.css}">
+  <link rel="stylesheet" href="../static/css/Recursos.css" th:href="@{/css/Recursos.css}">
+</head>
+<body>
+
+ 
+
+  <main class="contenido">
+
+    <h1>Recursos</h1>
+
+   
+    <p class="alerta alerta-exito" style="display:none"
+       th:if="${mensaje != null}" th:style="'display:block'"
+       th:text="${mensaje}">Guardado correctamente</p>
+    <p class="alerta alerta-error" style="display:none"
+       th:if="${error != null}" th:style="'display:block'"
+       th:text="${error}">Ocurrió un error</p>
+
+   
+    <nav class="pestanas">
+      <a class="pestana activo" href="recursos.html"
+         th:href="@{/recursos}"
+         th:class="${tipo == null or tipo == ''} ? 'pestana activo' : 'pestana'">Todos</a>
+
+      <a class="pestana" href="#"
+         th:href="@{/recursos(tipo='articulo')}"
+         th:class="${tipo == 'articulo'} ? 'pestana activo' : 'pestana'">📄 Artículos</a>
+
+      <a class="pestana" href="#"
+         th:href="@{/recursos(tipo='lectura')}"
+         th:class="${tipo == 'lectura'} ? 'pestana activo' : 'pestana'">📖 Lecturas</a>
+
+      <a class="pestana" href="#"
+         th:href="@{/recursos(tipo='video')}"
+         th:class="${tipo == 'video'} ? 'pestana activo' : 'pestana'">🎬 Videos</a>
+
+      <a class="pestana" href="#"
+         th:href="@{/recursos(tipo='audio')}"
+         th:class="${tipo == 'audio'} ? 'pestana activo' : 'pestana'">🎧 Audios</a>
+    </nav>
+
+    
+    <form class="busqueda" action="recursos.html" th:action="@{/recursos}" method="get">
+      <input type="hidden" name="tipo" th:value="${tipo}">
+      <input type="text" name="buscar" th:value="${buscar}" placeholder="Buscar recurso...">
+      <button type="submit">Buscar</button>
+    </form>
+
+    
+    <section class="recomendados" style="display:none"
+             th:if="${recomendados != null and !#lists.isEmpty(recomendados)}"
+             th:style="'display:block'">
+      <h2>Recomendados para ti</h2>
+      <ul>
+        <li th:each="rec : ${recomendados}">
+          <a href="recurso-detalle.html" th:href="@{/recursos/{id}(id=${rec.id})}"
+             th:text="${rec.titulo}">Guía de respiración consciente</a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="lista-recursos">
+
+      
+      <article class="tarjeta-recurso" th:each="r : ${recursos}">
+        <span class="icono" th:text="${r.icono}">📄</span>
+        <h3 th:text="${r.titulo}">Guía de respiración consciente</h3>
+        <p class="tipo" th:text="${r.tipo}">Artículo</p>
+        <p th:text="${r.descripcion}">Aprende a respirar mejor en cinco pasos sencillos.</p>
+        <p class="lectura">⏱ <span th:text="${r.minutosLectura}">5</span> min de lectura</p>
+
+        <div class="acciones">
+          <a class="btn" href="recurso-detalle.html"
+             th:href="@{/recursos/{id}(id=${r.id})}">Ver recurso</a>
+
+          <form action="#" th:action="@{/recursos/{id}/favorito(id=${r.id})}" method="post">
+            <button type="submit" class="btn-favorito"
+                    th:text="${r.favorito} ? '★' : '☆'">☆</button>
+          </form>
+        </div>
+      </article>
+
+      
+      <article class="tarjeta-recurso" th:remove="all">
+        <span class="icono">🎬</span>
+        <h3>Meditación guiada de 10 minutos</h3>
+        <p class="tipo">Video</p>
+        <p>Una pausa para soltar la tensión del día.</p>
+        <p class="lectura">⏱ 10 min de lectura</p>
+        <div class="acciones">
+          <a class="btn" href="recurso-detalle.html">Ver recurso</a>
+          <button type="button" class="btn-favorito">★</button>
+        </div>
+      </article>
+
+      <article class="tarjeta-recurso" th:remove="all">
+        <span class="icono">🎧</span>
+        <h3>Sonidos de lluvia para dormir</h3>
+        <p class="tipo">Audio</p>
+        <p>Audio relajante para conciliar el sueño.</p>
+        <p class="lectura">⏱ 30 min de lectura</p>
+        <div class="acciones">
+          <a class="btn" href="recurso-detalle.html">Ver recurso</a>
+          <button type="button" class="btn-favorito">☆</button>
+        </div>
+      </article>
+
+     
+      <p class="vacio" style="display:none"
+         th:if="${#lists.isEmpty(recursos)}" th:style="'display:block'">Aún no hay recursos de este tipo.</p>
+    </section>
+
+  
+    <nav class="paginacion" style="display:none"
+         th:if="${totalPaginas != null and totalPaginas > 1}" th:style="'display:flex'">
+      <a href="#" th:if="${pagina > 1}"
+         th:href="@{/recursos(tipo=${tipo != null ? tipo : ''}, buscar=${buscar != null ? buscar : ''}, page=${pagina - 1})}">← Anterior</a>
+
+      <span>Página <span th:text="${pagina}">1</span> de <span th:text="${totalPaginas}">3</span></span>
+
+      <a href="#" th:if="${pagina < totalPaginas}"
+         th:href="@{/recursos(tipo=${tipo != null ? tipo : ''}, buscar=${buscar != null ? buscar : ''}, page=${pagina + 1})}">Siguiente →</a>
+    </nav>
+
+  </main>
+</body>
+</html>
