@@ -1,0 +1,67 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, sans-serif;
+  background: #f2f7f5; color: #243b3a;
+}
+
+/* Encabezado */
+.encabezado {
+  display: flex; flex-wrap: wrap; gap: .75rem;
+  justify-content: space-between; align-items: center;
+  padding: .75rem 1rem; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+.logo { font-weight: 700; font-size: 1.2rem; color: #2f8f7b; text-decoration: none; }
+.acceso { display: flex; gap: .75rem; align-items: center; }
+.acceso a { color: #243b3a; text-decoration: none; }
+.boton-link {
+  display: inline-block; padding: .55rem 1rem; border-radius: 8px;
+  background: #2f8f7b; color: #fff !important; text-decoration: none;
+}
+
+/* Contenido */
+.contenido { max-width: 900px; margin: 0 auto; padding: 1rem; }
+.portada { text-align: center; }
+.portada-img { max-width: 100%; height: auto; border-radius: 16px; }
+.frase { font-size: 1.25rem; font-style: italic; margin: 1rem 0 1.5rem; }
+
+/* Tarjetas */
+.tarjetas {
+  display: grid; gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+.tarjeta {
+  display: block; text-align: center; padding: 1.25rem 1rem;
+  background: #fff; border-radius: 16px; text-decoration: none; color: inherit;
+  box-shadow: 0 4px 12px rgba(0,0,0,.06); transition: transform .15s;
+}
+.tarjeta:hover { transform: translateY(-3px); }
+.tarjeta-icono { font-size: 2rem; }
+.tarjeta h2 { margin: .5rem 0 0; font-size: 1.1rem; }
+
+/* ¿Cómo te sientes hoy? */
+.animo { margin-top: 2rem; text-align: center; }
+.caritas { display: flex; gap: 12px; justify-content: center; }
+.caritas input { display: none; }
+.caritas label { font-size: 2rem; text-align: center; padding: 12px; border-radius: 16px; cursor: pointer; border: 2px solid transparent; }
+.caritas label:hover { background: #e8f4fd; }
+.caritas input:checked + label { border-color: #4a90d9; background: #d6ebfb; }
+.caritas small { font-size: .7rem; display: block; }
+
+.animo textarea {
+  width: 100%; max-width: 500px; min-height: 90px; margin-top: 1rem;
+  padding: .65rem; border: 1px solid #bbb; border-radius: 8px; font: inherit;
+}
+.animo button {
+  display: block; margin: .75rem auto 0; padding: .65rem 1.5rem; border: 0;
+  border-radius: 8px; background: #2f8f7b; color: #fff; font-size: 1rem; cursor: pointer;
+}
+.gracias { color: #17623d; font-weight: 600; }
+
+/* Hacer ahora */
+.ahora { text-align: center; margin: 2rem 0; }
+
+/* 375 px: las 5 caritas deben caber sin scroll horizontal */
+@media (max-width: 480px) {
+  .caritas { gap: 4px; }
+  .caritas label { font-size: 1.6rem; padding: 8px 6px; }
+}
