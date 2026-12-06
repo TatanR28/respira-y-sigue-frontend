@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ejercicios · Respira y Sigue</title>
+  <link rel="stylesheet" href="../static/css/estilos.css" th:href="@{/css/estilos.css}">
+  <link rel="stylesheet" href="../static/css/Ejercicios.css" th:href="@{/css/Ejercicios.css}">
+</head>
+<body>
+
+  <aside class="menu-lateral">
+    <a class="logo" href="index.html" th:href="@{/}">Respira y Sigue</a>
+
+    <nav>
+      <a href="index.html" th:href="@{/}">🏠 Inicio</a>
+      <a href="ejercicios.html" th:href="@{/ejercicios}" class="active">🫁 Ejercicios</a>
+      <a href="recursos.html" th:href="@{/recursos}">📖 Recursos</a>
+      <a href="#" th:href="@{/recordatorios}">⏰ Recordatorios</a>
+      <a href="#" th:href="@{/test-emocional}">📝 Test emocional</a>
+      <a href="ayuda.html" th:href="@{/ayuda}">💙 Ayuda</a>
+      <a href="#" th:href="@{/perfil}">👤 Perfil</a>
+    </nav>
+
+    <form th:if="${usuario != null}" th:action="@{/logout}" method="post">
+      <button type="submit" class="btn-salir">Cerrar sesión</button>
+    </form>
+  </aside>
+
+  <main class="contenido">
+
+    <h1>Ejercicios</h1>
+
+   
+    <p class="racha">🔥 <span th:text="${racha}">3</span> días seguidos</p>
+
+    <p class="alerta alerta-exito" style="display:none"
+       th:if="${mensaje != null}" th:style="'display:block'"
+       th:text="${mensaje}">Guardado correctamente</p>
+    <p class="alerta alerta-error" style="display:none"
+       th:if="${error != null}" th:style="'display:block'"
+       th:text="${error}">Ocurrió un error</p>
+
+    
+    <nav class="filtros">
+      <a class="filtro activo" href="ejercicios.html"
+         th:href="@{/ejercicios}"
+         th:class="${categoria == null or categoria == ''} ? 'filtro activo' : 'filtro'">Todos</a>
+
+      <a class="filtro" href="#"
+         th:href="@{/ejercicios(categoria='respiracion')}"
+         th:class="${categoria == 'respiracion'} ? 'filtro activo' : 'filtro'">🫁 Respiración</a>
+
+      <a class="filtro" href="#"
+         th:href="@{/ejercicios(categoria='relajacion')}"
+         th:class="${categoria == 'relajacion'} ? 'filtro activo' : 'filtro'">🌿 Relajación</a>
+
+      <a class="filtro" href="#"
+         th:href="@{/ejercicios(categoria='mindfulness')}"
+         th:class="${categoria == 'mindfulness'} ? 'filtro activo' : 'filtro'">🧘 Mindfulness</a>
+
+      <a class="filtro" href="#"
+         th:href="@{/ejercicios(categoria='meditacion')}"
+         th:class="${categoria == 'meditacion'} ? 'filtro activo' : 'filtro'">🕊️ Meditación</a>
+    </nav>
+
+    
+    <form class="busqueda" action="ejercicios.html" th:action="@{/ejercicios}" method="get">
+      <input type="hidden" name="categoria" th:value="${categoria}">
+      <input type="text" name="buscar" th:value="${buscar}" placeholder="Buscar ejercicio...">
+      <button type="submit">Buscar</button>
+    </form>
+
+    
+    <section class="lista-ejercicios">
+
+      
+      <article class="tarjeta-ejercicio" th:each="e : ${ejercicios}">
+        <h3 th:text="${e.titulo}">Respiración 4-7-8</h3>
+        <p class="categoria" th:text="${e.categoria}">Respiración</p>
+        <p th:text="${e.descripcion}">Técnica para calmar la mente y conciliar el sueño.</p>
+        <p class="duracion">⏱ <span th:text="${e.duracionMinutos}">5</span> min</p>
+
+        <div class="acciones">
+          <a class="btn" href="ejercicio-detalle.html"
+             th:href="@{/ejercicios/{id}(id=${e.id})}">Ver ejercicio</a>
+
+          <form action="#" th:action="@{/ejercicios/{id}/favorito(id=${e.id})}" method="post">
+            <button type="submit" class="btn-favorito"
+                    th:text="${e.favorito} ? '★' : '☆'">☆</button>
+          </form>
+        </div>
+      </article>
+
+      
+      
+      <article class="tarjeta-ejercicio" th:remove="all">
+        <h3>Relajación muscular</h3>
+        <p class="categoria">Relajación</p>
+        <p>Suelta la tensión de cada parte del cuerpo.</p>
+        <p class="duracion">⏱ 10 min</p>
+        <div class="acciones">
+          <a class="btn" href="ejercicio-detalle.html">Ver ejercicio</a>
+          <button type="button" class="btn-favorito">☆</button>
+        </div>
+      </article>
+
+      <article class="tarjeta-ejercicio" th:remove="all">
+        <h3>Meditación del cuerpo</h3>
+        <p class="categoria">Meditación</p>
+        <p>Recorre tu cuerpo con la atención, de los pies a la cabeza.</p>
+        <p class="duracion">⏱ 8 min</p>
+        <div class="acciones">
+          <a class="btn" href="ejercicio-detalle.html">Ver ejercicio</a>
+          <button type="button" class="btn-favorito">★</button>
+        </div>
+      </article>
+
+     
+      <p class="vacio" style="display:none"
+         th:if="${#lists.isEmpty(ejercicios)}" th:style="'display:block'">No encontramos ejercicios con ese filtro.</p>
+    </section>
+
+  </main>
+</body>
+</html>
