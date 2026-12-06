@@ -25,25 +25,16 @@
 
    
     <nav class="pestanas">
-      <a class="pestana activo" href="recursos.html"
-         th:href="@{/recursos}"
-         th:class="${tipo == null or tipo == ''} ? 'pestana activo' : 'pestana'">Todos</a>
-
-      <a class="pestana" href="#"
-         th:href="@{/recursos(tipo='articulo')}"
-         th:class="${tipo == 'articulo'} ? 'pestana activo' : 'pestana'">📄 Artículos</a>
-
-      <a class="pestana" href="#"
-         th:href="@{/recursos(tipo='lectura')}"
-         th:class="${tipo == 'lectura'} ? 'pestana activo' : 'pestana'">📖 Lecturas</a>
-
-      <a class="pestana" href="#"
-         th:href="@{/recursos(tipo='video')}"
-         th:class="${tipo == 'video'} ? 'pestana activo' : 'pestana'">🎬 Videos</a>
-
-      <a class="pestana" href="#"
-         th:href="@{/recursos(tipo='audio')}"
-         th:class="${tipo == 'audio'} ? 'pestana activo' : 'pestana'">🎧 Audios</a>
+      <a class="tab active-tab" href="recursos.html" th:href="@{/recursos}"
+         th:class="${tipo == null or tipo == ''} ? 'tab active-tab' : 'tab'">Todos</a>
+      <a class="tab" href="#" th:href="@{/recursos(tipo='articulo')}"
+         th:class="${tipo == 'articulo'} ? 'tab active-tab' : 'tab'">📄 Artículos</a>
+      <a class="tab" href="#" th:href="@{/recursos(tipo='lectura')}"
+         th:class="${tipo == 'lectura'} ? 'tab active-tab' : 'tab'">📖 Lecturas</a>
+      <a class="tab" href="#" th:href="@{/recursos(tipo='video')}"
+         th:class="${tipo == 'video'} ? 'tab active-tab' : 'tab'">🎬 Videos</a>
+      <a class="tab" href="#" th:href="@{/recursos(tipo='audio')}"
+         th:class="${tipo == 'audio'} ? 'tab active-tab' : 'tab'">🎧 Audios</a>
     </nav>
 
     
