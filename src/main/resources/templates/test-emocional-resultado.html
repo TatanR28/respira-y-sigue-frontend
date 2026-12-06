@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tu resultado · Respira y Sigue</title>
+  <link rel="stylesheet" href="../static/css/test-emocional.css" th:href="@{/css/test-emocional.css}">
+</head>
+<body>
+  <div class="layout">
+
+    <!-- MENÚ LATERAL: reemplázalo por el menú listo (class="active" en Test emocional) -->
+    <aside class="menu" id="menu">
+      <a class="menu-logo" href="index.html" th:href="@{/}">Respira y Sigue</a>
+      <nav>
+        <a href="dashboard.html" th:href="@{/dashboard}">🏠 Panel</a>
+        <a href="#" th:href="@{/ejercicios}">🌬️ Ejercicios</a>
+        <a href="#" th:href="@{/recursos}">📖 Recursos</a>
+        <a href="recordatorios.html" th:href="@{/recordatorios}">⏰ Recordatorios</a>
+        <a class="active" href="test-emocional.html" th:href="@{/test-emocional}">📝 Test emocional</a>
+        <a href="perfil.html" th:href="@{/perfil}">👤 Perfil</a>
+      </nav>
+    </aside>
+
+    <main class="contenido">
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+      <h1>Tu resultado</h1>
+
+      <div class="resultados">
+        <section class="tarjeta">
+          <h2>Estrés</h2>
+          <p class="nivel" th:text="${test.nivelEstres}">Moderado</p>
+          <p class="puntaje"><span th:text="${test.puntajeEstres}">12</span> / 20</p>
+        </section>
+
+        <section class="tarjeta">
+          <h2>Ansiedad</h2>
+          <p class="nivel" th:text="${test.nivelAnsiedad}">Leve</p>
+          <p class="puntaje"><span th:text="${test.puntajeAnsiedad}">8</span> / 20</p>
+        </section>
+      </div>
+
+      <section class="tarjeta recomendacion">
+        <h2>Te recomendamos</h2>
+        <p th:text="${test.recomendacion}">Ejercicios de respiración</p>
+        <a class="btn" href="#" th:href="${test.urlEjercicios}">Ver ejercicios recomendados</a>
+      </section>
+
+      <p class="enlaces"><a href="test-emocional.html" th:href="@{/test-emocional}">Repetir el test</a></p>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('menuToggle').addEventListener('click', function () {
+      document.getElementById('menu').classList.toggle('abierto');
+    });
+  </script>
+</body>
+</html>

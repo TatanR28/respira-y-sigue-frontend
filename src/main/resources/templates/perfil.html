@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perfil · Respira y Sigue</title>
+  <link rel="stylesheet" href="../static/css/Perfil.css" th:href="@{/css/Perfil.css}">
+</head>
+<body>
+  <div class="layout">
+
+    <!-- MENÚ LATERAL: reemplázalo por el menú listo (class="active" en Perfil) -->
+    <aside class="menu">
+      <a class="menu-logo" href="index.html" th:href="@{/}">Respira y Sigue</a>
+      <nav>
+        <a href="dashboard.html" th:href="@{/dashboard}">🏠 Panel</a>
+        <a href="#" th:href="@{/ejercicios}">🌬️ Ejercicios</a>
+        <a href="#" th:href="@{/recursos}">📖 Recursos</a>
+        <a href="recordatorios.html" th:href="@{/recordatorios}">⏰ Recordatorios</a>
+        <a href="#" th:href="@{/test-emocional}">📝 Test emocional</a>
+        <a class="active" href="perfil.html" th:href="@{/perfil}">👤 Perfil</a>
+      </nav>
+    </aside>
+
+    <main class="contenido">
+      <h1>Mi perfil</h1>
+
+      <p class="alerta alerta-exito" th:if="${mensaje}" th:text="${mensaje}">Perfil actualizado.</p>
+      <ul class="alerta alerta-error" th:if="${errores != null and !errores.isEmpty()}">
+        <li th:each="e : ${errores}" th:text="${e}">El correo no es válido.</li>
+      </ul>
+
+      <!-- Sin @method('PUT'): ahora es un POST normal -->
+      <form method="post" th:action="@{/perfil}" action="#" class="tarjeta">
+        <label for="name">Nombre</label>
+        <input type="text" id="name" name="name" th:value="${perfil.name}" value="Ana Pérez" required>
+
+        <label for="email">Correo</label>
+        <input type="email" id="email" name="email" th:value="${perfil.email}" value="ana@correo.com" required>
+
+        <label for="fechaNacimiento">Fecha de nacimiento</label>
+        <input type="date" id="fechaNacimiento" name="fechaNacimiento"
+               th:value="${perfil.fechaNacimiento}" value="2000-01-01">
+
+        <label for="genero">Género</label>
+        <!-- ASUMIDO: name="genero" -->
+        <select id="genero" name="genero">
+          <option value="Masculino" th:selected="${perfil.genero == 'Masculino'}">Masculino</option>
+          <option value="Femenino" th:selected="${perfil.genero == 'Femenino'}">Femenino</option>
+          <option value="Otro" th:selected="${perfil.genero == 'Otro'}">Otro</option>
+        </select>
+
+        <button type="submit" class="btn">Guardar cambios</button>
+      </form>
+
+      <section class="tarjeta">
+        <h2>Tu actividad</h2>
+        <div class="contadores">
+          <div class="contador">
+            <strong th:text="${actividad.ejerciciosRealizados}">12</strong>
+            <span>Ejercicios realizados</span>
+          </div>
+          <div class="contador">
+            <strong th:text="${actividad.testsCompletados}">3</strong>
+            <span>Tests completados</span>
+          </div>
+          <div class="contador">
+            <strong th:text="${actividad.recordatoriosActivos}">2</strong>
+            <span>Recordatorios activos</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

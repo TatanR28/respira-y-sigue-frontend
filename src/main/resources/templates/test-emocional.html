@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test emocional · Respira y Sigue</title>
+  <link rel="stylesheet" href="../static/css/test-emocional.css" th:href="@{/css/test-emocional.css}">
+</head>
+<body>
+  <div class="layout">
+
+    <!-- MENÚ LATERAL: reemplázalo por el menú listo (class="active" en Test emocional) -->
+    <aside class="menu" id="menu">
+      <a class="menu-logo" href="index.html" th:href="@{/}">Respira y Sigue</a>
+      <nav>
+        <a href="dashboard.html" th:href="@{/dashboard}">🏠 Panel</a>
+        <a href="#" th:href="@{/ejercicios}">🌬️ Ejercicios</a>
+        <a href="#" th:href="@{/recursos}">📖 Recursos</a>
+        <a href="recordatorios.html" th:href="@{/recordatorios}">⏰ Recordatorios</a>
+        <a class="active" href="test-emocional.html" th:href="@{/test-emocional}">📝 Test emocional</a>
+        <a href="perfil.html" th:href="@{/perfil}">👤 Perfil</a>
+      </nav>
+    </aside>
+
+    <main class="contenido">
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+      <h1>Test emocional</h1>
+      <p class="intro">Responde las 10 preguntas pensando en cómo te has sentido hoy.</p>
+
+      <ul class="alerta alerta-error" th:if="${errores != null and !errores.isEmpty()}">
+        <li th:each="e : ${errores}" th:text="${e}">Responde todas las preguntas.</li>
+      </ul>
+
+      <!-- ASUMIDO: ruta POST /test-emocional; campos p1 a p10; valores 1 a 4 -->
+      <form th:action="@{/test-emocional}" action="test-emocional-resultado.html" method="post">
+
+        <fieldset class="pregunta">
+          <legend>1. ¿Cómo ha sido tu nivel de estrés hoy?</legend>
+          <label><input type="radio" name="p1" value="1" required> Nunca</label>
+          <label><input type="radio" name="p1" value="2"> A veces</label>
+          <label><input type="radio" name="p1" value="3"> Con frecuencia</label>
+          <label><input type="radio" name="p1" value="4"> Casi siempre</label>
+        </fieldset>
+
+        <fieldset class="pregunta">
+          <legend>2. [Texto de la pregunta 2]</legend>
+          <label><input type="radio" name="p2" value="1" required> Nunca</label>
+          <label><input type="radio" name="p2" value="2"> A veces</label>
+          <label><input type="radio" name="p2" value="3"> Con frecuencia</label>
+          <label><input type="radio" name="p2" value="4"> Casi siempre</label>
+        </fieldset>
+
+        <fieldset class="pregunta">
+          <legend>3. [Texto de la pregunta 3]</legend>
+          <label><input type="radio" name="p3" value="1" required> Nunca</label>
+          <label><input type="radio" name="p3" value="2"> A veces</label>
+          <label><input type="radio" name="p3" value="3"> Con frecuencia</label>
+          <label><input type="radio" name="p3" value="4"> Casi siempre</label>
+        </fieldset>
+
+        <fieldset class="pregunta">
+          <legend>4. [Texto de la pregunta 4]</legend>
+          <label><input type="radio" name="p4" value="1" required> Nunca</label>
+          <label><input type="radio" name="p4" value="2"> A veces</label>
+          <label><input type="radio" name="p4" value="3"> Con frecuencia</label>
+          <label><input type="radio" name="p4" value="4"> Casi siempre</label>
+        </fieldset>
+
+        <fieldset class="pregunta">
+          <legend>5. [Texto de la pregunta 5]</legend>
+          <label><input type="radio" name="p5" value="1" required> Nunca</label>
+          <label><input type="radio" name="p5" value="2"> A veces</label>
+          <label><input type="radio" name="p5" value="3"> Con frecuencia</label>
+          <label><input type="radio" name="p5" value="4"> Casi siempre</label>
+        </fieldset>
+
+        <fieldset class="pregunta">
+          <legend>6. [Texto de la pregunta 6]</legend>
+          <label><input type="radio" name="p6" value="1" required> Nunca</label>
+          <label><input type="radio" name="p6" value="2"> A veces</label>
+          <label><input type="radio" name="p6" value="3"> Con frecuencia</label>
+          <label><input type="radio" name="p6" value="4"> Casi siempre</label>
+        </fieldset>
+
+        <fieldset class="pregunta">
+          <legend>7. [Texto de la pregunta 7]</legend>
+          <label><input type="radio" name="p7" value="1" required> Nunca</label>
+          <label><input type="radio" name="p7" value="2"> A veces</label>
+          <label><input type="radio" name="p7" value="3"> Con frecuencia</label>
+          <label><input type="radio" name="p7" value="4"> Casi siempre</label>
+        </fieldset>
+
+        <fieldset class="pregunta">
+          <legend>8. [Texto de la pregunta 8]</legend>
+          <label><input type="radio" name="p8" value="1" required> Nunca</label>
+          <label><input type="radio" name="p8" value="2"> A veces</label>
+          <label><input type="radio" name="p8" value="3"> Con frecuencia</label>
+          <label><input type="radio" name="p8" value="4"> Casi siempre</label>
+        </fieldset>
+
+        <fieldset class="pregunta">
+          <legend>9. [Texto de la pregunta 9]</legend>
+          <label><input type="radio" name="p9" value="1" required> Nunca</label>
+          <label><input type="radio" name="p9" value="2"> A veces</label>
+          <label><input type="radio" name="p9" value="3"> Con frecuencia</label>
+          <label><input type="radio" name="p9" value="4"> Casi siempre</label>
+        </fieldset>
+
+        <fieldset class="pregunta">
+          <legend>10. [Texto de la pregunta 10]</legend>
+          <label><input type="radio" name="p10" value="1" required> Nunca</label>
+          <label><input type="radio" name="p10" value="2"> A veces</label>
+          <label><input type="radio" name="p10" value="3"> Con frecuencia</label>
+          <label><input type="radio" name="p10" value="4"> Casi siempre</label>
+        </fieldset>
+
+        <button type="submit" class="btn">Ver mi resultado</button>
+      </form>
+    </main>
+  </div>
+
+  <!-- Script del menú ☰ (si tu Blade ya trae el suyo, usa ese) -->
+  <script>
+    document.getElementById('menuToggle').addEventListener('click', function () {
+      document.getElementById('menu').classList.toggle('abierto');
+    });
+  </script>
+</body>
+</html>
