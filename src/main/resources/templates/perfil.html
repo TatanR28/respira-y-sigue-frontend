@@ -1,76 +1,111 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Perfil · Respira y Sigue</title>
-  <link rel="stylesheet" href="../static/css/Perfil.css" th:href="@{/css/Perfil.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi perfil - Respira y Sigue</title>
+    <link rel="stylesheet" th:href="@{/css/Perfil.css}">
+    <link rel="stylesheet" th:href="@{/css/extras.css}">
 </head>
 <body>
-  <div class="layout">
 
-    <!-- MENÚ LATERAL: reemplázalo por el menú listo (class="active" en Perfil) -->
-    <aside class="menu">
-      <a class="menu-logo" href="index.html" th:href="@{/}">Respira y Sigue</a>
-      <nav>
-        <a href="dashboard.html" th:href="@{/dashboard}">🏠 Panel</a>
-        <a href="#" th:href="@{/ejercicios}">🌬️ Ejercicios</a>
-        <a href="#" th:href="@{/recursos}">📖 Recursos</a>
-        <a href="recordatorios.html" th:href="@{/recordatorios}">⏰ Recordatorios</a>
-        <a href="#" th:href="@{/test-emocional}">📝 Test emocional</a>
-        <a class="active" href="perfil.html" th:href="@{/perfil}">👤 Perfil</a>
-      </nav>
-    </aside>
+<div class="dashboard">
 
-    <main class="contenido">
-      <h1>Mi perfil</h1>
+    <aside th:replace="~{fragments/comunes :: sidebar('perfil')}"></aside>
 
-      <p class="alerta alerta-exito" th:if="${mensaje}" th:text="${mensaje}">Perfil actualizado.</p>
-      <ul class="alerta alerta-error" th:if="${errores != null and !errores.isEmpty()}">
-        <li th:each="e : ${errores}" th:text="${e}">El correo no es válido.</li>
-      </ul>
+    <main class="content">
 
-      <!-- Sin @method('PUT'): ahora es un POST normal -->
-      <form method="post" th:action="@{/perfil}" action="#" class="tarjeta">
-        <label for="name">Nombre</label>
-        <input type="text" id="name" name="name" th:value="${perfil.name}" value="Ana Pérez" required>
+        <h1>Mi Perfil</h1>
+        <p class="subtitle">Gestiona tu información personal.</p>
 
-        <label for="email">Correo</label>
-        <input type="email" id="email" name="email" th:value="${perfil.email}" value="ana@correo.com" required>
+        <th:block th:replace="~{fragments/comunes :: mensajes}"></th:block>
 
-        <label for="fechaNacimiento">Fecha de nacimiento</label>
-        <input type="date" id="fechaNacimiento" name="fechaNacimiento"
-               th:value="${perfil.fechaNacimiento}" value="2000-01-01">
+        <!-- Si hubo un error, se muestra lo que la persona escribió (viejo); si no, lo guardado (perfil) -->
+        <th:block th:with="v=${viejo != null ? viejo : null}">
 
-        <label for="genero">Género</label>
-        <!-- ASUMIDO: name="genero" -->
-        <select id="genero" name="genero">
-          <option value="Masculino" th:selected="${perfil.genero == 'Masculino'}">Masculino</option>
-          <option value="Femenino" th:selected="${perfil.genero == 'Femenino'}">Femenino</option>
-          <option value="Otro" th:selected="${perfil.genero == 'Otro'}">Otro</option>
-        </select>
+        <div class="profile-card">
 
-        <button type="submit" class="btn">Guardar cambios</button>
-      </form>
+            <div class="profile-image">👤</div>
 
-      <section class="tarjeta">
-        <h2>Tu actividad</h2>
-        <div class="contadores">
-          <div class="contador">
-            <strong th:text="${actividad.ejerciciosRealizados}">12</strong>
-            <span>Ejercicios realizados</span>
-          </div>
-          <div class="contador">
-            <strong th:text="${actividad.testsCompletados}">3</strong>
-            <span>Tests completados</span>
-          </div>
-          <div class="contador">
-            <strong th:text="${actividad.recordatoriosActivos}">2</strong>
-            <span>Recordatorios activos</span>
-          </div>
+            <form class="profile-form" method="post" th:action="@{/perfil}">
+
+                <div class="form-group">
+                    <label for="name">Nombre completo</label>
+                    <input type="text" id="name" name="name" required
+                           th:value="${v != null && v['name'] != null ? v['name'] : perfil['name']}">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" name="email" required
+                           th:value="${v != null && v['email'] != null ? v['email'] : perfil['email']}">
+                </div>
+
+                <div class="form-group">
+                    <label for="fecha_nacimiento">Fecha de nacimiento</label>
+                    <input type="date" id="fecha_nacimiento" name="fecha_nacimiento"
+                           th:value="${v != null && v['fecha_nacimiento'] != null ? v['fecha_nacimiento'] : perfil['fechaNacimiento']}">
+                </div>
+
+                <div class="form-group" th:with="g=${v != null && v['genero'] != null ? v['genero'] : perfil['genero']}">
+                    <label for="genero">Género</label>
+                    <select id="genero" name="genero">
+                        <option value="">Seleccionar</option>
+                        <option value="Masculino" th:selected="${g == 'Masculino'}">Masculino</option>
+                        <option value="Femenino" th:selected="${g == 'Femenino'}">Femenino</option>
+                        <option value="Otro" th:selected="${g == 'Otro'}">Otro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Nueva contraseña (deja en blanco para no cambiarla)</label>
+                    <input type="password" id="password" name="password" minlength="8" autocomplete="new-password">
+                </div>
+
+                <div class="form-group">
+                    <label for="password_confirmation">Confirmar nueva contraseña</label>
+                    <input type="password" id="password_confirmation" name="password_confirmation" autocomplete="new-password">
+                </div>
+
+                <button type="submit" class="save-btn">Guardar cambios</button>
+
+            </form>
+
         </div>
-      </section>
+
+        </th:block>
+
+        <div class="stats-card">
+            <h3>Tu actividad</h3>
+            <div class="stats">
+                <div class="stat">
+                    <h2 th:text="${actividad['ejerciciosRealizados']}">0</h2>
+                    <p>Ejercicios realizados</p>
+                </div>
+                <div class="stat">
+                    <h2 th:text="${actividad['testsCompletados']}">0</h2>
+                    <p>Tests completados</p>
+                </div>
+                <div class="stat">
+                    <h2 th:text="${actividad['recordatoriosActivos']}">0</h2>
+                    <p>Recordatorios activos</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reporte en PDF con todo el historial -->
+        <div class="stats-card reporte-card">
+            <h3>📄 Mi reporte</h3>
+            <p>Descarga un PDF con tu historial: estados de ánimo, tests emocionales, ejercicios realizados y recordatorios.</p>
+            <a class="boton" th:href="@{/perfil/reporte}">Descargar reporte en PDF</a>
+        </div>
+
+        <th:block th:replace="~{fragments/comunes :: aviso}"></th:block>
+
     </main>
-  </div>
+
+</div>
+
+<th:block th:replace="~{fragments/comunes :: scriptMenu}"></th:block>
 </body>
 </html>

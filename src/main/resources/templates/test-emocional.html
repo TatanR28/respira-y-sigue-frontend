@@ -1,129 +1,139 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Test emocional · Respira y Sigue</title>
-  <link rel="stylesheet" href="../static/css/test-emocional.css" th:href="@{/css/test-emocional.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test emocional - Respira y Sigue</title>
+    <link rel="stylesheet" th:href="@{/css/test-emocional.css}">
+    <link rel="stylesheet" th:href="@{/css/extras.css}">
 </head>
 <body>
-  <div class="layout">
 
-    <!-- MENÚ LATERAL: reemplázalo por el menú listo (class="active" en Test emocional) -->
-    <aside class="menu" id="menu">
-      <a class="menu-logo" href="index.html" th:href="@{/}">Respira y Sigue</a>
-      <nav>
-        <a href="dashboard.html" th:href="@{/dashboard}">🏠 Panel</a>
-        <a href="#" th:href="@{/ejercicios}">🌬️ Ejercicios</a>
-        <a href="#" th:href="@{/recursos}">📖 Recursos</a>
-        <a href="recordatorios.html" th:href="@{/recordatorios}">⏰ Recordatorios</a>
-        <a class="active" href="test-emocional.html" th:href="@{/test-emocional}">📝 Test emocional</a>
-        <a href="perfil.html" th:href="@{/perfil}">👤 Perfil</a>
-      </nav>
-    </aside>
+<div class="dashboard">
 
-    <main class="contenido">
-      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
-      <h1>Test emocional</h1>
-      <p class="intro">Responde las 10 preguntas pensando en cómo te has sentido hoy.</p>
+    <aside th:replace="~{fragments/comunes :: sidebar('test')}"></aside>
 
-      <ul class="alerta alerta-error" th:if="${errores != null and !errores.isEmpty()}">
-        <li th:each="e : ${errores}" th:text="${e}">Responde todas las preguntas.</li>
-      </ul>
+    <main class="content">
 
-      <!-- ASUMIDO: ruta POST /test-emocional; campos p1 a p10; valores 1 a 4 -->
-      <form th:action="@{/test-emocional}" action="test-emocional-resultado.html" method="post">
+        <h1>Test emocional diario</h1>
+        <p class="subtitle">Responde estas preguntas para conocer cómo te sientes hoy.</p>
 
-        <fieldset class="pregunta">
-          <legend>1. ¿Cómo ha sido tu nivel de estrés hoy?</legend>
-          <label><input type="radio" name="p1" value="1" required> Nunca</label>
-          <label><input type="radio" name="p1" value="2"> A veces</label>
-          <label><input type="radio" name="p1" value="3"> Con frecuencia</label>
-          <label><input type="radio" name="p1" value="4"> Casi siempre</label>
-        </fieldset>
+        <th:block th:replace="~{fragments/comunes :: mensajes}"></th:block>
 
-        <fieldset class="pregunta">
-          <legend>2. [Texto de la pregunta 2]</legend>
-          <label><input type="radio" name="p2" value="1" required> Nunca</label>
-          <label><input type="radio" name="p2" value="2"> A veces</label>
-          <label><input type="radio" name="p2" value="3"> Con frecuencia</label>
-          <label><input type="radio" name="p2" value="4"> Casi siempre</label>
-        </fieldset>
+        <div class="info-card" th:if="${testHoy != null}" style="margin-bottom:20px;">
+            ✅ Ya hiciste el test hoy.
+            <a th:href="@{/test-emocional/resultado/{id}(id=${testHoy})}">Ver mi resultado</a>
+            — o vuelve a responderlo abajo si quieres.
+        </div>
 
-        <fieldset class="pregunta">
-          <legend>3. [Texto de la pregunta 3]</legend>
-          <label><input type="radio" name="p3" value="1" required> Nunca</label>
-          <label><input type="radio" name="p3" value="2"> A veces</label>
-          <label><input type="radio" name="p3" value="3"> Con frecuencia</label>
-          <label><input type="radio" name="p3" value="4"> Casi siempre</label>
-        </fieldset>
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress" id="progressBar" style="width:10%;"></div>
+            </div>
+            <span id="progressText">Pregunta 1 de 10</span>
+        </div>
 
-        <fieldset class="pregunta">
-          <legend>4. [Texto de la pregunta 4]</legend>
-          <label><input type="radio" name="p4" value="1" required> Nunca</label>
-          <label><input type="radio" name="p4" value="2"> A veces</label>
-          <label><input type="radio" name="p4" value="3"> Con frecuencia</label>
-          <label><input type="radio" name="p4" value="4"> Casi siempre</label>
-        </fieldset>
+        <form method="post" th:action="@{/test-emocional}" id="testForm">
 
-        <fieldset class="pregunta">
-          <legend>5. [Texto de la pregunta 5]</legend>
-          <label><input type="radio" name="p5" value="1" required> Nunca</label>
-          <label><input type="radio" name="p5" value="2"> A veces</label>
-          <label><input type="radio" name="p5" value="3"> Con frecuencia</label>
-          <label><input type="radio" name="p5" value="4"> Casi siempre</label>
-        </fieldset>
+            <!-- Una pregunta por paso. Los campos se llaman p1, p2, ... p10 -->
+            <div class="question-step" th:each="p, info : ${preguntas}"
+                 th:attr="data-step=${info.count}"
+                 th:style="${info.first} ? '' : 'display:none;'">
+                <div class="question-card">
+                    <h3 th:text="${p['texto']}">¿Cómo ha sido tu nivel de estrés hoy?</h3>
 
-        <fieldset class="pregunta">
-          <legend>6. [Texto de la pregunta 6]</legend>
-          <label><input type="radio" name="p6" value="1" required> Nunca</label>
-          <label><input type="radio" name="p6" value="2"> A veces</label>
-          <label><input type="radio" name="p6" value="3"> Con frecuencia</label>
-          <label><input type="radio" name="p6" value="4"> Casi siempre</label>
-        </fieldset>
+                    <p class="ayuda-pregunta">Elige la respuesta que más se parezca a cómo te sentiste hoy.</p>
 
-        <fieldset class="pregunta">
-          <legend>7. [Texto de la pregunta 7]</legend>
-          <label><input type="radio" name="p7" value="1" required> Nunca</label>
-          <label><input type="radio" name="p7" value="2"> A veces</label>
-          <label><input type="radio" name="p7" value="3"> Con frecuencia</label>
-          <label><input type="radio" name="p7" value="4"> Casi siempre</label>
-        </fieldset>
+                    <!-- Cada respuesta es un botón grande y separado; la elegida se resalta -->
+                    <div class="opciones-test">
+                        <label class="opcion-test" th:each="o, oi : ${p['opciones']}">
+                            <input type="radio" th:name="'p' + ${p['id']}" th:value="${o['valor']}"
+                                   th:required="${oi.first}">
+                            <span th:text="${o['texto']}">Muy alto</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
 
-        <fieldset class="pregunta">
-          <legend>8. [Texto de la pregunta 8]</legend>
-          <label><input type="radio" name="p8" value="1" required> Nunca</label>
-          <label><input type="radio" name="p8" value="2"> A veces</label>
-          <label><input type="radio" name="p8" value="3"> Con frecuencia</label>
-          <label><input type="radio" name="p8" value="4"> Casi siempre</label>
-        </fieldset>
+            <div class="buttons">
+                <button type="button" class="btn-secondary" id="btnAnterior" onclick="cambiarPaso(-1)" style="visibility:hidden;">
+                    ← Anterior
+                </button>
+                <button type="button" class="btn-primary" id="btnSiguiente" onclick="cambiarPaso(1)">
+                    Siguiente →
+                </button>
+                <button type="submit" class="btn-primary" id="btnFinalizar" style="display:none;">
+                    Finalizar ✔
+                </button>
+            </div>
 
-        <fieldset class="pregunta">
-          <legend>9. [Texto de la pregunta 9]</legend>
-          <label><input type="radio" name="p9" value="1" required> Nunca</label>
-          <label><input type="radio" name="p9" value="2"> A veces</label>
-          <label><input type="radio" name="p9" value="3"> Con frecuencia</label>
-          <label><input type="radio" name="p9" value="4"> Casi siempre</label>
-        </fieldset>
+        </form>
 
-        <fieldset class="pregunta">
-          <legend>10. [Texto de la pregunta 10]</legend>
-          <label><input type="radio" name="p10" value="1" required> Nunca</label>
-          <label><input type="radio" name="p10" value="2"> A veces</label>
-          <label><input type="radio" name="p10" value="3"> Con frecuencia</label>
-          <label><input type="radio" name="p10" value="4"> Casi siempre</label>
-        </fieldset>
+        <div class="info-card">
+            ⭐ Este test es solo para ti y nos ayuda a recomendarte mejores ejercicios.
+        </div>
 
-        <button type="submit" class="btn">Ver mi resultado</button>
-      </form>
+        <th:block th:replace="~{fragments/comunes :: aviso}"></th:block>
+
     </main>
-  </div>
 
-  <!-- Script del menú ☰ (si tu Blade ya trae el suyo, usa ese) -->
-  <script>
-    document.getElementById('menuToggle').addEventListener('click', function () {
-      document.getElementById('menu').classList.toggle('abierto');
+</div>
+
+<th:block th:replace="~{fragments/comunes :: scriptMenu}"></th:block>
+<script>
+    // Avanza pregunta por pregunta (igual que la versión anterior)
+    const pasos = document.querySelectorAll(".question-step");
+    const totalPreguntas = pasos.length;
+    let pasoActual = 1;
+
+    function mostrarPaso(paso) {
+        pasos.forEach(function (el) {
+            el.style.display = (parseInt(el.dataset.step) === paso) ? "block" : "none";
+        });
+
+        document.getElementById("progressBar").style.width = ((paso / totalPreguntas) * 100) + "%";
+        document.getElementById("progressText").textContent = "Pregunta " + paso + " de " + totalPreguntas;
+
+        document.getElementById("btnAnterior").style.visibility = (paso === 1) ? "hidden" : "visible";
+        document.getElementById("btnSiguiente").style.display = (paso === totalPreguntas) ? "none" : "inline-block";
+        document.getElementById("btnFinalizar").style.display = (paso === totalPreguntas) ? "inline-block" : "none";
+    }
+
+    function cambiarPaso(direccion) {
+        const pasoVisible = document.querySelector('.question-step[data-step="' + pasoActual + '"]');
+        const seleccion = pasoVisible ? pasoVisible.querySelector('input[type="radio"]:checked') : null;
+
+        if (direccion === 1 && !seleccion) {
+            alert("Por favor selecciona una opción antes de continuar.");
+            return;
+        }
+
+        const nuevoPaso = pasoActual + direccion;
+        if (nuevoPaso < 1 || nuevoPaso > totalPreguntas) {
+            return;
+        }
+
+        pasoActual = nuevoPaso;
+        mostrarPaso(pasoActual);
+    }
+
+    // Si falta responder alguna al enviar, el navegador no puede mostrar el aviso
+    // en una pregunta oculta: llevamos a la persona a esa pregunta.
+    document.getElementById("testForm").addEventListener("submit", function (evento) {
+        for (let i = 0; i < pasos.length; i++) {
+            if (!pasos[i].querySelector('input[type="radio"]:checked')) {
+                evento.preventDefault();
+                pasoActual = i + 1;
+                mostrarPaso(pasoActual);
+                alert("Te falta responder la pregunta " + pasoActual + ".");
+                return;
+            }
+        }
     });
-  </script>
+
+    if (totalPreguntas > 0) {
+        mostrarPaso(1);
+    }
+</script>
 </body>
 </html>

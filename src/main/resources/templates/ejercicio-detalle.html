@@ -1,83 +1,65 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ejercicio · Respira y Sigue</title>
-  <link rel="stylesheet" href="../static/css/estilos.css" th:href="@{/css/estilos.css}">
-  <link rel="stylesheet" href="../static/css/Ejercicios.css" th:href="@{/css/Ejercicios.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${ejercicio['titulo']} + ' - Respira y Sigue'">Ejercicio - Respira y Sigue</title>
+    <link rel="stylesheet" th:href="@{/css/Ejercicios.css}">
+    <link rel="stylesheet" th:href="@{/css/extras.css}">
 </head>
 <body>
 
-  <aside class="menu-lateral">
-    <a class="logo" href="index.html" th:href="@{/}">Respira y Sigue</a>
+<div class="dashboard">
 
-    <nav>
-      <a href="index.html" th:href="@{/}">🏠 Inicio</a>
-      <a href="ejercicios.html" th:href="@{/ejercicios}" class="active">🫁 Ejercicios</a>
-      <a href="recursos.html" th:href="@{/recursos}">📖 Recursos</a>
-      <a href="#" th:href="@{/recordatorios}">⏰ Recordatorios</a>
-      <a href="#" th:href="@{/test-emocional}">📝 Test emocional</a>
-      <a href="ayuda.html" th:href="@{/ayuda}">💙 Ayuda</a>
-      <a href="#" th:href="@{/perfil}">👤 Perfil</a>
-    </nav>
+    <aside th:replace="~{fragments/comunes :: sidebar('ejercicios')}"></aside>
 
-    <form th:if="${usuario != null}" th:action="@{/logout}" method="post">
-      <button type="submit" class="btn-salir">Cerrar sesión</button>
-    </form>
-  </aside>
+    <main class="content">
 
-  <main class="contenido">
+        <a class="link-volver" th:href="@{/ejercicios}">← Volver a Ejercicios</a>
 
-    <a class="volver" href="ejercicios.html" th:href="@{/ejercicios}">← Volver a ejercicios</a>
+        <th:block th:replace="~{fragments/comunes :: mensajes}"></th:block>
 
-    
-    <p class="alerta alerta-exito" style="display:none"
-       th:if="${mensaje != null}" th:style="'display:block'"
-       th:text="${mensaje}">Ejercicio completado</p>
-    <p class="alerta alerta-error" style="display:none"
-       th:if="${error != null}" th:style="'display:block'"
-       th:text="${error}">Ocurrió un error</p>
+        <h1 th:text="${ejercicio['titulo']}">Respiración 4-7-8</h1>
 
-    <article class="detalle">
-      <h1 th:text="${ejercicio.titulo}">Respiración 4-7-8</h1>
-      <p class="categoria" th:text="${ejercicio.categoria}">Respiración</p>
+        <p class="subtitle" th:if="${ejercicio['duracionMinutos'] != null}"
+           th:text="'⏱ Duración aproximada: ' + ${ejercicio['duracionMinutos']} + ' minutos'">⏱ Duración aproximada: 5 minutos</p>
 
-      <p class="duracion" th:if="${ejercicio.duracionMinutos}">
-        ⏱ <span th:text="${ejercicio.duracionMinutos}">5</span> minutos
-      </p>
+        <div class="tarjeta">
+            <p th:text="${ejercicio['descripcion']}">Descripción del ejercicio.</p>
+        </div>
 
-      <p class="descripcion" th:text="${ejercicio.descripcion}">Técnica para calmar la mente y conciliar el sueño.</p>
+        <div class="tarjeta" th:if="${ejercicio['instrucciones']}">
+            <h3>Instrucciones</h3>
+            <p class="texto-largo" th:text="${ejercicio['instrucciones']}">Paso 1...</p>
+        </div>
 
-      <h2>Instrucciones</h2>
-      <p class="instrucciones" th:text="${ejercicio.instrucciones}">Inhala 4 segundos, sostén 7 y exhala 8.</p>
+        <div class="tarjeta">
+            <h3>¿Terminaste? ✔</h3>
+            <form method="post" th:action="@{/ejercicios/{id}/completar(id=${ejercicio['id']})}">
+                <label for="animo_despues">¿Cómo te sientes ahora? (opcional)</label><br>
+                <select id="animo_despues" name="animo_despues">
+                    <option value="">Prefiero no decir</option>
+                    <option value="1">😔 Muy mal</option>
+                    <option value="2">😕 Mal</option>
+                    <option value="3">😐 Regular</option>
+                    <option value="4">🙂 Bien</option>
+                    <option value="5">😁 Muy bien</option>
+                </select>
+                <br>
+                <label for="minutos">¿Cuántos minutos le dedicaste? (opcional)</label><br>
+                <input type="number" id="minutos" name="minutos" min="1" max="600"
+                       th:placeholder="${ejercicio['duracionMinutos']}">
+                <br>
+                <button type="submit" class="boton">Marcar como completado ✔</button>
+            </form>
+        </div>
 
-      
-      <div class="circulo-respira" aria-hidden="true"></div>
-    </article>
+        <th:block th:replace="~{fragments/comunes :: aviso}"></th:block>
 
-    
-    <section class="completar">
-      <h2>¿Terminaste?</h2>
-      <form action="ejercicios.html" th:action="@{/ejercicios/{id}/completar(id=${ejercicio.id})}" method="post">
+    </main>
 
-        <label for="animo_despues">¿Cómo te sientes ahora?</label>
-        <select name="animo_despues" id="animo_despues" required>
-          <option value="1">😔 Muy mal</option>
-          <option value="2">😕 Mal</option>
-          <option value="3" selected>😐 Normal</option>
-          <option value="4">🙂 Bien</option>
-          <option value="5">😁 Muy bien</option>
-        </select>
+</div>
 
-        <label for="minutos">¿Cuántos minutos practicaste?</label>
-        <input type="number" name="minutos" id="minutos" min="1" max="120"
-               value="5" th:value="${ejercicio.duracionMinutos}" required>
-
-        <button type="submit" class="btn">Marcar como completado</button>
-      </form>
-    </section>
-
-  </main>
+<th:block th:replace="~{fragments/comunes :: scriptMenu}"></th:block>
 </body>
 </html>

@@ -1,119 +1,139 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Recordatorios · Respira y Sigue</title>
-  <link rel="stylesheet" href="../static/css/Recordatorios.css" th:href="@{/css/Recordatorios.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recordatorios - Respira y Sigue</title>
+    <link rel="stylesheet" th:href="@{/css/Recordatorios.css}">
+    <link rel="stylesheet" th:href="@{/css/extras.css}">
 </head>
 <body>
-  <div class="layout">
 
-    <!-- MENÚ LATERAL: reemplaza este bloque por el menú listo que te dieron.
-         Lo importante: class="active" en el enlace de Recordatorios. -->
-    <aside class="menu">
-      <a class="menu-logo" href="index.html" th:href="@{/}">Respira y Sigue</a>
-      <nav>
-        <a href="#" th:href="@{/ejercicios}">🌬️ Ejercicios</a>
-        <a href="#" th:href="@{/recursos}">📖 Recursos</a>
-        <a class="active" href="recordatorios.html" th:href="@{/recordatorios}">⏰ Recordatorios</a>
-        <a href="#" th:href="@{/test-emocional}">📝 Test emocional</a>
-      </nav>
-    </aside>
+<div class="dashboard">
 
-    <main class="contenido">
-      <h1>Recordatorios</h1>
+    <aside th:replace="~{fragments/comunes :: sidebar('recordatorios')}"></aside>
 
-      <!-- Mensajes -->
-      <p class="alerta alerta-exito" th:if="${mensaje}" th:text="${mensaje}">Recordatorio creado.</p>
-      <ul class="alerta alerta-error" th:if="${errores != null and !errores.isEmpty()}">
-        <li th:each="e : ${errores}" th:text="${e}">El título es obligatorio.</li>
-      </ul>
+    <main class="content">
 
-      <!-- Crear -->
-      <section class="tarjeta">
-        <h2>Nuevo recordatorio</h2>
-        <form th:action="@{/recordatorios}" action="#" method="post" class="form-crear">
-          <label for="titulo">Título</label>
-          <input type="text" id="titulo" name="titulo" required>
+        <div class="top-bar">
+            <h1>Mis recordatorios</h1>
+            <button class="add-btn" type="button" onclick="toggleFormulario()" title="Nuevo recordatorio">+</button>
+        </div>
 
-          <div class="fila">
-            <div>
-              <label for="hora">Hora</label>
-              <input type="time" id="hora" name="hora" required>
-            </div>
-            <div>
-              <label for="icono">Icono</label>
-              <!-- ASUMIDO: lista corta de emojis; si el Blade tenía otra, cámbiala -->
-              <select id="icono" name="icono">
-                <option value="⏰">⏰</option>
-                <option value="🌬️">🌬️</option>
-                <option value="💧">💧</option>
-                <option value="🧘">🧘</option>
-                <option value="📖">📖</option>
-              </select>
-            </div>
-          </div>
+        <th:block th:replace="~{fragments/comunes :: mensajes}"></th:block>
 
-          <fieldset class="dias">
-            <legend>Repetir los días (si no marcas ninguno, todos los días):</legend>
-            <!-- ASUMIDO: name="dias" con valores lun..dom -->
-            <label><input type="checkbox" name="dias" value="lun"> Lun</label>
-            <label><input type="checkbox" name="dias" value="mar"> Mar</label>
-            <label><input type="checkbox" name="dias" value="mie"> Mié</label>
-            <label><input type="checkbox" name="dias" value="jue"> Jue</label>
-            <label><input type="checkbox" name="dias" value="vie"> Vie</label>
-            <label><input type="checkbox" name="dias" value="sab"> Sáb</label>
-            <label><input type="checkbox" name="dias" value="dom"> Dom</label>
-          </fieldset>
+        <!-- Formulario para crear (se abre con el botón +; queda abierto si hubo un error) -->
+        <div id="formularioNuevo" class="form-nuevo"
+             style="display:none;"
+             th:style="${errores != null} ? 'display:block;' : 'display:none;'">
+            <form method="post" th:action="@{/recordatorios}">
 
-          <!-- ASUMIDO: name="notificarCorreo" -->
-          <label class="correo">
-            <input type="checkbox" name="notificarCorreo" value="true"> 📧 Avisarme por correo
-          </label>
+                <div style="margin-bottom:12px;">
+                    <label for="titulo">Título</label><br>
+                    <input type="text" id="titulo" name="titulo" placeholder="Ej. Beber agua" required maxlength="255"
+                           style="width:100%; padding:8px; margin-top:4px;"
+                           th:value="${viejo != null ? viejo['titulo'] : ''}">
+                </div>
 
-          <button type="submit" class="btn">Guardar</button>
-        </form>
-      </section>
+                <div style="margin-bottom:12px;">
+                    <label for="hora">Hora</label><br>
+                    <input type="time" id="hora" name="hora" required style="padding:8px; margin-top:4px;"
+                           th:value="${viejo != null ? viejo['hora'] : ''}">
+                </div>
 
-      <!-- Lista única (sin pestañas) -->
-      <section class="lista">
-        <p class="vacio" th:if="${recordatorios == null or recordatorios.isEmpty()}">
-          Aún no tienes recordatorios.
+                <div style="margin-bottom:12px;">
+                    <label for="icono">Ícono</label><br>
+                    <select id="icono" name="icono" style="padding:8px; margin-top:4px;">
+                        <option value="💧">💧 Agua</option>
+                        <option value="🫁">🫁 Respiración</option>
+                        <option value="🚶">🚶 Pausa activa</option>
+                        <option value="🌙">🌙 Descanso</option>
+                        <option value="💊">💊 Medicamento</option>
+                        <option value="🔔">🔔 General</option>
+                    </select>
+                </div>
+
+                <div style="margin-bottom:12px;">
+                    <label>Días (si no eliges ninguno, será todos los días)</label>
+                    <div class="dias">
+                        <label><input type="checkbox" name="dias[]" value="lun"> Lun</label>
+                        <label><input type="checkbox" name="dias[]" value="mar"> Mar</label>
+                        <label><input type="checkbox" name="dias[]" value="mie"> Mié</label>
+                        <label><input type="checkbox" name="dias[]" value="jue"> Jue</label>
+                        <label><input type="checkbox" name="dias[]" value="vie"> Vie</label>
+                        <label><input type="checkbox" name="dias[]" value="sab"> Sáb</label>
+                        <label><input type="checkbox" name="dias[]" value="dom"> Dom</label>
+                    </div>
+                </div>
+
+                <div style="margin-bottom:12px;">
+                    <label><input type="checkbox" name="notificar_correo" value="1" checked> 📧 Avisarme también por correo</label>
+                </div>
+
+                <button type="submit" class="btn-primary boton">Guardar recordatorio</button>
+            </form>
+        </div>
+
+        <p th:if="${#lists.isEmpty(recordatorios)}">
+            No tienes recordatorios todavía. Toca el botón <strong>+</strong> para crear el primero.
         </p>
 
-        <!-- Ejemplo estático: Thymeleaf lo repite por cada recordatorio -->
-        <article class="recordatorio" th:each="r : ${recordatorios}"
-                 th:classappend="${!r.activo} ? 'pausado'">
-          <span class="rec-icono" th:text="${r.icono}">⏰</span>
-          <div class="rec-info">
-            <h3 th:text="${r.titulo}">Respirar</h3>
-            <p class="rec-hora" th:text="${r.hora}">07:30</p>
-            <p class="rec-dias" th:text="${r.dias}">Lun, Mar, Mié</p>
-            <p class="rec-correo" th:if="${r.notificarCorreo}">📧 Aviso por correo</p>
-          </div>
+        <div class="reminder-card" th:each="r : ${recordatorios}" th:classappend="${!r['activo']} ? 'pausado'">
 
-          <div class="rec-acciones">
-            <!-- Pausar / Activar -->
-            <!-- ASUMIDO: ruta /recordatorios/{id}/alternar -->
-            <form th:action="@{/recordatorios/{id}/alternar(id=${r.id})}" action="#" method="post">
-              <button type="submit" class="btn-chico"
-                      th:text="${r.activo} ? 'Pausar' : 'Activar'">Pausar</button>
-            </form>
+            <div class="icon" th:text="${r['icono']}">🔔</div>
 
-            <!-- Correo de prueba -->
-            <form th:action="@{/recordatorios/{id}/probar(id=${r.id})}" action="#" method="post">
-              <button type="submit" class="btn-chico">📧 Enviar correo de prueba</button>
-            </form>
+            <div class="info">
+                <h3 th:text="${r['titulo']}">Beber agua</h3>
+                <p>
+                    <span th:text="${r['hora']}">10:00</span>
+                    <span th:if="${!r['activo']}"> · Pausado</span>
+                    <span th:if="${r['notificarCorreo']}"> · 📧 por correo</span>
+                </p>
+                <div>
+                    <span class="chip" th:if="${#lists.isEmpty(r['dias'])}">Todos los días</span>
+                    <span class="chip" th:each="dia : ${r['dias']}" th:text="${dia}">lun</span>
+                </div>
+            </div>
 
-            <!-- Eliminar (ya sin @method('DELETE')) -->
-            <form th:action="@{/recordatorios/{id}/eliminar(id=${r.id})}" action="#" method="post">
-              <button type="submit" class="btn-chico peligro">Eliminar</button>
-            </form>
-          </div>
-        </article>
-      </section>
+            <div class="acciones-recordatorio">
+                <!-- Activar / pausar -->
+                <form method="post" th:action="@{/recordatorios/{id}/alternar(id=${r['id']})}">
+                    <label class="switch" th:title="${r['activo']} ? 'Pausar' : 'Activar'">
+                        <input type="checkbox" onchange="this.form.submit()" th:checked="${r['activo']}">
+                        <span class="slider"></span>
+                    </label>
+                </form>
+
+                <!-- Correo de prueba -->
+                <form method="post" th:action="@{/recordatorios/{id}/probar(id=${r['id']})}">
+                    <button type="submit" class="boton-icono" title="Enviarme un correo de prueba">📧</button>
+                </form>
+
+                <!-- Eliminar -->
+                <form method="post" th:action="@{/recordatorios/{id}/eliminar(id=${r['id']})}"
+                      onsubmit="return confirm('¿Eliminar este recordatorio?');">
+                    <button type="submit" class="boton-icono" title="Eliminar">🗑️</button>
+                </form>
+            </div>
+
+        </div>
+
+        <div class="quote-card">
+            <p>Pequeños recordatorios, grandes cambios. 💙</p>
+        </div>
+
+        <th:block th:replace="~{fragments/comunes :: aviso}"></th:block>
+
     </main>
-  </div>
+
+</div>
+
+<th:block th:replace="~{fragments/comunes :: scriptMenu}"></th:block>
+<script>
+    function toggleFormulario() {
+        const formulario = document.getElementById("formularioNuevo");
+        formulario.style.display = (formulario.style.display === "none") ? "block" : "none";
+    }
+</script>
 </body>
 </html>

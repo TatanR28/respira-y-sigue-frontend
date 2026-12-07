@@ -1,68 +1,51 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Recurso · Respira y Sigue</title>
-  <link rel="stylesheet" href="../static/css/estilos.css" th:href="@{/css/estilos.css}">
-  <link rel="stylesheet" href="../static/css/Recursos.css" th:href="@{/css/Recursos.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${recurso['titulo']} + ' - Respira y Sigue'">Recurso - Respira y Sigue</title>
+    <link rel="stylesheet" th:href="@{/css/Recursos.css}">
+    <link rel="stylesheet" th:href="@{/css/extras.css}">
 </head>
 <body>
 
-  <aside class="menu-lateral">
-    <a class="logo" href="index.html" th:href="@{/}">Respira y Sigue</a>
+<div class="dashboard">
 
-    <nav>
-      <a href="index.html" th:href="@{/}">🏠 Inicio</a>
-      <a href="ejercicios.html" th:href="@{/ejercicios}">🫁 Ejercicios</a>
-      <a href="recursos.html" th:href="@{/recursos}" class="active">📖 Recursos</a>
-      <a href="#" th:href="@{/recordatorios}">⏰ Recordatorios</a>
-      <a href="#" th:href="@{/test-emocional}">📝 Test emocional</a>
-      <a href="ayuda.html" th:href="@{/ayuda}">💙 Ayuda</a>
-      <a href="#" th:href="@{/perfil}">👤 Perfil</a>
-    </nav>
+    <aside th:replace="~{fragments/comunes :: sidebar('recursos')}"></aside>
 
-    <form th:if="${usuario != null}" th:action="@{/logout}" method="post">
-      <button type="submit" class="btn-salir">Cerrar sesión</button>
-    </form>
-  </aside>
+    <main class="content">
 
-  <main class="contenido">
+        <a class="link-volver" th:href="@{/recursos(tipo=${recurso['tipo']})}">← Volver a Recursos</a>
 
-    <a class="volver" href="recursos.html" th:href="@{/recursos}">← Volver a recursos</a>
+        <h1 th:text="${recurso['titulo']}">Título del recurso</h1>
+        <p class="subtitle" th:switch="${recurso['tipo']}">
+            <span th:case="'articulo'">📰 Artículo</span>
+            <span th:case="'lectura'">📖 Lectura</span>
+            <span th:case="'video'">🎬 Video</span>
+            <span th:case="'audio'">🎧 Audio</span>
+            <span th:case="*">📚 Recurso</span>
+        </p>
 
-   
-    <p class="alerta alerta-exito" style="display:none"
-       th:if="${mensaje != null}" th:style="'display:block'"
-       th:text="${mensaje}">Guardado correctamente</p>
-    <p class="alerta alerta-error" style="display:none"
-       th:if="${error != null}" th:style="'display:block'"
-       th:text="${error}">Ocurrió un error</p>
+        <!-- Video de YouTube dentro de la página -->
+        <div class="video" th:if="${recurso['embedUrl']}">
+            <iframe th:src="${recurso['embedUrl']}" title="Video"
+                    allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
 
-    <article class="detalle">
-      <span class="icono" th:text="${recurso.icono}">📄</span>
-      <h1 th:text="${recurso.titulo}">Guía de respiración consciente</h1>
-      <p class="tipo" th:text="${recurso.tipo}">Artículo</p>
-      <p class="descripcion" th:text="${recurso.descripcion}">Aprende a respirar mejor en cinco pasos sencillos.</p>
+        <div class="tarjeta" th:if="${recurso['contenido']}">
+            <p class="texto-largo" th:text="${recurso['contenido']}">Contenido...</p>
+        </div>
 
-      
-      <div class="contenido-recurso" th:if="${recurso.contenido != null}">
-        <p th:text="${recurso.contenido}">Texto del artículo… Respira profundo, cuenta hasta cuatro y suelta el aire despacio.</p>
-      </div>
+        <div class="tarjeta" th:if="${recurso['url']}">
+            <a th:href="${recurso['url']}" target="_blank" rel="noopener">Abrir recurso externo ↗</a>
+        </div>
 
-    
-      <p class="enlace" th:if="${recurso.url != null}">
-        <a class="btn" href="#" th:href="${recurso.url}" target="_blank" rel="noopener">Abrir enlace</a>
-      </p>
+        <th:block th:replace="~{fragments/comunes :: aviso}"></th:block>
 
-      
-      <div class="video" style="display:none"
-           th:if="${recurso.embedUrl != null}" th:style="'display:block'">
-        <iframe th:src="${recurso.embedUrl}" width="560" height="315"
-                title="Video del recurso" allowfullscreen></iframe>
-      </div>
-    </article>
+    </main>
 
-  </main>
+</div>
+
+<th:block th:replace="~{fragments/comunes :: scriptMenu}"></th:block>
 </body>
 </html>

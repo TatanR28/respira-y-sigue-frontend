@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algo salió mal - Respira y Sigue</title>
+    <link rel="stylesheet" th:href="@{/css/404.css}">
+</head>
+<body>
+
+    <!-- Página para cualquier otro error (por ejemplo, si Laravel está apagado) -->
+    <div class="error-container">
+        <div class="error-number" th:text="'Error ' + ${status}">Error</div>
+        <h1>Algo salió mal</h1>
+        <p>No pudimos cargar esta página. Espera un momento e intenta de nuevo.</p>
+        <p th:if="${status == 502}" style="font-size:14px;">(El servidor de datos no respondió. ¿Está encendido el contenedor del backend?)</p>
+        <a th:href="@{/}" class="btn-home">Volver al inicio</a>
+    </div>
+
+</body>
+</html>

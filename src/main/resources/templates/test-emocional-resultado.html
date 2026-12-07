@@ -1,59 +1,90 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tu resultado · Respira y Sigue</title>
-  <link rel="stylesheet" href="../static/css/test-emocional.css" th:href="@{/css/test-emocional.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultado del test - Respira y Sigue</title>
+    <link rel="stylesheet" th:href="@{/css/test-emocional.css}">
+    <link rel="stylesheet" th:href="@{/css/extras.css}">
 </head>
 <body>
-  <div class="layout">
 
-    <!-- MENÚ LATERAL: reemplázalo por el menú listo (class="active" en Test emocional) -->
-    <aside class="menu" id="menu">
-      <a class="menu-logo" href="index.html" th:href="@{/}">Respira y Sigue</a>
-      <nav>
-        <a href="dashboard.html" th:href="@{/dashboard}">🏠 Panel</a>
-        <a href="#" th:href="@{/ejercicios}">🌬️ Ejercicios</a>
-        <a href="#" th:href="@{/recursos}">📖 Recursos</a>
-        <a href="recordatorios.html" th:href="@{/recordatorios}">⏰ Recordatorios</a>
-        <a class="active" href="test-emocional.html" th:href="@{/test-emocional}">📝 Test emocional</a>
-        <a href="perfil.html" th:href="@{/perfil}">👤 Perfil</a>
-      </nav>
-    </aside>
+<div class="dashboard">
 
-    <main class="contenido">
-      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
-      <h1>Tu resultado</h1>
+    <aside th:replace="~{fragments/comunes :: sidebar('test')}"></aside>
 
-      <div class="resultados">
-        <section class="tarjeta">
-          <h2>Estrés</h2>
-          <p class="nivel" th:text="${test.nivelEstres}">Moderado</p>
-          <p class="puntaje"><span th:text="${test.puntajeEstres}">12</span> / 20</p>
-        </section>
+    <main class="content">
 
-        <section class="tarjeta">
-          <h2>Ansiedad</h2>
-          <p class="nivel" th:text="${test.nivelAnsiedad}">Leve</p>
-          <p class="puntaje"><span th:text="${test.puntajeAnsiedad}">8</span> / 20</p>
-        </section>
-      </div>
+        <h1>Resultado de tu test</h1>
+        <p class="subtitle" th:text="'Test del ' + ${test['fecha']}">Test de hoy</p>
 
-      <section class="tarjeta recomendacion">
-        <h2>Te recomendamos</h2>
-        <p th:text="${test.recomendacion}">Ejercicios de respiración</p>
-        <a class="btn" href="#" th:href="${test.urlEjercicios}">Ver ejercicios recomendados</a>
-      </section>
+        <th:block th:replace="~{fragments/comunes :: mensajes}"></th:block>
 
-      <p class="enlaces"><a href="test-emocional.html" th:href="@{/test-emocional}">Repetir el test</a></p>
+        <!-- 1. Lo más importante primero: qué hacer ahora -->
+        <div class="recomendacion-principal">
+            <p class="etiqueta-recomendacion">Tu ejercicio recomendado para hoy</p>
+
+            <th:block th:if="${ejercicioRecomendado != null}">
+                <h2 th:text="${ejercicioRecomendado['titulo']}">Respiración 4-7-8</h2>
+                <p th:text="${ejercicioRecomendado['descripcion']}">Descripción del ejercicio.</p>
+                <p class="duracion" th:if="${ejercicioRecomendado['duracionMinutos'] != null}"
+                   th:text="'⏱ ' + ${ejercicioRecomendado['duracionMinutos']} + ' minutos · Categoría: ' + ${test['recomendacion']}">⏱ 5 minutos</p>
+                <a class="boton boton-grande" th:href="@{${ejercicioRecomendado['url']}}">Empezar este ejercicio →</a>
+            </th:block>
+
+            <th:block th:if="${ejercicioRecomendado == null}">
+                <h2 th:text="${test['recomendacion']}">Respiración guiada</h2>
+                <a class="boton boton-grande" th:href="@{${test['urlEjercicios']}}">Ver ejercicios →</a>
+            </th:block>
+
+            <p class="por-que" th:if="${test['explicacion']}" th:text="'¿Por qué? ' + ${test['explicacion']}">
+                ¿Por qué? Hoy pesa más el estrés que la ansiedad.
+            </p>
+        </div>
+
+        <!-- 2. Los resultados -->
+        <div class="niveles">
+            <div class="question-card">
+                <h3 th:text="'Estrés: ' + ${test['nivelEstres']}">Estrés: Moderado</h3>
+                <p th:text="${test['puntajeEstres']} + ' de ' + ${test['puntajeMaximo']} + ' puntos'">10 de 20 puntos</p>
+                <div class="barra-progreso">
+                    <div th:style="'width:' + ${test['puntajeEstres'] * 100 / test['puntajeMaximo']} + '%'"></div>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <h3 th:text="'Ansiedad: ' + ${test['nivelAnsiedad']}">Ansiedad: Bajo</h3>
+                <p th:text="${test['puntajeAnsiedad']} + ' de ' + ${test['puntajeMaximo']} + ' puntos'">8 de 20 puntos</p>
+                <div class="barra-progreso">
+                    <div th:style="'width:' + ${test['puntajeAnsiedad'] * 100 / test['puntajeMaximo']} + '%'"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Otras opciones de la misma categoría -->
+        <div class="tarjeta" th:if="${otrosEjercicios != null && !#lists.isEmpty(otrosEjercicios)}">
+            <h3 th:text="'Otros ejercicios de ' + ${test['recomendacion']}">Otros ejercicios</h3>
+            <a class="otro-ejercicio" th:each="e : ${otrosEjercicios}" th:href="@{${e['url']}}">
+                <strong th:text="${e['titulo']}">Ejercicio</strong>
+                <span th:if="${e['duracionMinutos'] != null}" th:text="' · ' + ${e['duracionMinutos']} + ' min'"> · 5 min</span>
+            </a>
+        </div>
+
+        <div class="buttons">
+            <a th:href="@{/test-emocional}" class="btn-secondary" style="text-decoration:none;">← Volver al test</a>
+            <a th:href="@{${test['urlEjercicios']}}" class="btn-primary" style="text-decoration:none;">Ver todos los de esta categoría →</a>
+        </div>
+
+        <p class="aviso-profesional" style="margin-top:0;">
+            Este resultado es orientativo y no es un diagnóstico.
+        </p>
+
+        <th:block th:replace="~{fragments/comunes :: aviso}"></th:block>
+
     </main>
-  </div>
 
-  <script>
-    document.getElementById('menuToggle').addEventListener('click', function () {
-      document.getElementById('menu').classList.toggle('abierto');
-    });
-  </script>
+</div>
+
+<th:block th:replace="~{fragments/comunes :: scriptMenu}"></th:block>
 </body>
 </html>

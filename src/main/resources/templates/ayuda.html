@@ -1,72 +1,54 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ayuda · Respira y Sigue</title>
-  <link rel="stylesheet" href="../static/css/estilos.css" th:href="@{/css/estilos.css}">
-  <link rel="stylesheet" href="../static/css/ayuda.css" th:href="@{/css/ayuda.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Necesito ayuda - Respira y Sigue</title>
+    <link rel="stylesheet" th:href="@{/css/Recursos.css}">
+    <link rel="stylesheet" th:href="@{/css/extras.css}">
 </head>
 <body>
 
-  <aside class="menu-lateral">
-    <a class="logo" href="index.html" th:href="@{/}">Respira y Sigue</a>
+<div class="dashboard">
 
-    <nav>
-      <a href="index.html" th:href="@{/}">🏠 Inicio</a>
-      <a href="ejercicios.html" th:href="@{/ejercicios}">🫁 Ejercicios</a>
-      <a href="recursos.html" th:href="@{/recursos}">📖 Recursos</a>
-      <a href="#" th:href="@{/recordatorios}">⏰ Recordatorios</a>
-      <a href="#" th:href="@{/test-emocional}">📝 Test emocional</a>
-      <a href="ayuda.html" th:href="@{/ayuda}" class="active">💙 Ayuda</a>
-      <a href="#" th:href="@{/perfil}">👤 Perfil</a>
-    </nav>
+    <aside th:replace="~{fragments/comunes :: sidebar('ayuda')}"></aside>
 
-    <form th:if="${usuario != null}" th:action="@{/logout}" method="post">
-      <button type="submit" class="btn-salir">Cerrar sesión</button>
-    </form>
-  </aside>
+    <main class="content">
 
-  <main class="contenido">
+        <h1>🆘 Necesito ayuda</h1>
+        <p class="subtitle">
+            Si estás pasando por un momento difícil, no estás solo o sola.
+            Estas líneas son gratuitas y atienden las 24 horas.
+        </p>
 
-    <section class="intro-ayuda">
-      <h1>¿Necesitas hablar con alguien? 💙</h1>
-      <p>No estás solo. Estas líneas son gratuitas y atienden las 24 horas.</p>
-    </section>
+        <div class="alerta alerta-error">
+            Si tu vida o la de otra persona está en peligro inmediato, llama al <a href="tel:123"><strong>123</strong></a>.
+        </div>
 
-  
-    <p class="alerta alerta-error" style="display:none"
-       th:if="${error != null}" th:style="'display:block'"
-       th:text="${error}">Ocurrió un error</p>
+        <div class="linea" th:each="l : ${lineas}">
+            <h3 th:text="${l['nombre']}">Línea 106</h3>
+            <p th:text="${l['descripcion']}">Escucha y orientación en salud mental.</p>
+            <a class="llamar" th:href="'tel:' + ${l['telefono']}" th:text="'📞 Llamar al ' + ${l['telefono']}">📞 Llamar al 106</a>
+            <a th:if="${l['url']}" th:href="${l['url']}" target="_blank" rel="noopener" style="margin-left:10px;">Más información ↗</a>
+        </div>
 
-    
-    <section class="lineas-ayuda">
+        <p th:if="${lineas == null || #lists.isEmpty(lineas)}">
+            Llama a la <a href="tel:106">Línea 106</a> o a la <a href="tel:123">Línea 123</a>.
+        </p>
 
-      
-      <article class="linea" th:each="l : ${lineas}">
-        <h2 th:text="${l.nombre}">Línea 106</h2>
-        <p th:text="${l.descripcion}">Apoyo emocional y orientación en salud mental.</p>
+        <div class="tarjeta">
+            <h3>Mientras tanto, puedes intentar esto</h3>
+            <p>🫁 Respira lento: inhala 4 segundos, sostén 4 y exhala 6. Repite 5 veces.</p>
+            <p>🤝 Escríbele o llama a alguien de confianza y cuéntale cómo te sientes.</p>
+            <p th:if="${usuario != null}">🌿 <a th:href="@{/ejercicios(categoria='respiracion')}">Ver ejercicios de respiración guiada</a></p>
+        </div>
 
-        <a class="btn-llamar" href="tel:106"
-           th:href="'tel:' + ${l.telefono}">
-          📞 Llamar al <span th:text="${l.telefono}">106</span>
-        </a>
+        <th:block th:replace="~{fragments/comunes :: aviso}"></th:block>
 
-        <a class="enlace-linea" href="#" th:if="${l.url != null}"
-           th:href="${l.url}" target="_blank" rel="noopener">Más información</a>
-      </article>
+    </main>
 
-      
-      <article class="linea" th:if="${lineas == null or #lists.isEmpty(lineas)}">
-        <h2>Línea 106</h2>
-        <p>Apoyo emocional y orientación en salud mental.</p>
-        <a class="btn-llamar" href="tel:106">📞 Llamar al 106</a>
-      </article>
+</div>
 
-    </section>
-
-    <p class="aviso">Esta app no reemplaza la atención de un profesional de salud mental.</p>
-
-  </main>
+<th:block th:replace="~{fragments/comunes :: scriptMenu}"></th:block>
 </body>
 </html>

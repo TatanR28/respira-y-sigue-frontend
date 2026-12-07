@@ -1,36 +1,31 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Restablecer contraseña · Respira y Sigue</title>
-  <link rel="stylesheet" href="../static/css/login.css" th:href="@{/css/login.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nueva contraseña - Respira y Sigue</title>
+    <link rel="stylesheet" href="../static/css/login.css" th:href="@{/css/login.css}">
+    <link rel="stylesheet" href="../static/css/extras.css" th:href="@{/css/extras.css}">
 </head>
-<body class="auth">
-  <main class="auth-card">
-    <h1>Restablecer contraseña</h1>
+<body>
 
-    <ul class="alerta alerta-error" th:if="${errores != null and !errores.isEmpty()}">
-      <li th:each="e : ${errores}" th:text="${e}">Las contraseñas no coinciden.</li>
-    </ul>
+<div class="login-container">
+    <h2>Crea tu nueva contraseña</h2>
 
-    <form th:action="@{/restablecer}" action="#" method="post">
-      <!-- Campos ocultos: no pueden faltar -->
-      <input type="hidden" name="token" th:value="${token}" value="">
-      <input type="hidden" name="email" th:value="${email}" value="">
+    <th:block th:replace="~{fragments/comunes :: mensajes}"></th:block>
 
-      <label for="password">Nueva contraseña</label>
-      <input type="password" id="password" name="password" minlength="8" required autocomplete="new-password">
+    <form method="post" th:action="@{/restablecer}">
+        <!-- Vienen del enlace del correo: no se pueden quitar -->
+        <input type="hidden" name="token" th:value="${token != null ? token : (viejo != null ? viejo['token'] : '')}">
+        <input type="hidden" name="email" th:value="${email != null ? email : (viejo != null ? viejo['email'] : '')}">
 
-      <label for="password_confirmation">Confirmar contraseña</label>
-      <input type="password" id="password_confirmation" name="password_confirmation" minlength="8" required autocomplete="new-password">
-
-      <button type="submit">Cambiar contraseña</button>
+        <input type="password" name="password" placeholder="Nueva contraseña (mínimo 8 caracteres)" minlength="8" required>
+        <input type="password" name="password_confirmation" placeholder="Confirmar nueva contraseña" required>
+        <button type="submit">Cambiar contraseña</button>
     </form>
 
-    <p class="enlaces">
-      <a href="login.html" th:href="@{/login}">Volver</a>
-    </p>
-  </main>
+    <p><a th:href="@{/login}">← Volver a iniciar sesión</a></p>
+</div>
+
 </body>
 </html>

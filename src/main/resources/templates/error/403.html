@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error 403 - Respira y Sigue</title>
+    <link rel="stylesheet" th:href="@{/css/404.css}">
+</head>
+<body>
+
+    <div class="error-container">
+        <div class="error-number">Error 403</div>
+        <h1>No tienes permiso</h1>
+        <p>Esta información pertenece a otra cuenta, por eso no podemos mostrarla.</p>
+        <a th:href="@{/dashboard}" class="btn-home">Volver al inicio</a>
+    </div>
+
+</body>
+</html>
