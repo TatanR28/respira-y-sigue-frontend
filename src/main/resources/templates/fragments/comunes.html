@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<!--
+  Piezas que se repiten en varias páginas. Cada página las usa así:
+    <aside th:replace="~{fragments/comunes :: sidebar('ejercicios')}"></aside>
+    <th:block th:replace="~{fragments/comunes :: mensajes}"></th:block>
+    <th:block th:replace="~{fragments/comunes :: aviso}"></th:block>
+    <th:block th:replace="~{fragments/comunes :: scriptMenu}"></th:block>
+-->
+<body>
+
+<!-- Menú lateral. "activo" = la página actual (inicio, ejercicios, recursos, recordatorios, test, perfil, ayuda) -->
+<aside class="sidebar" id="sidebar" th:fragment="sidebar(activo)">
+    <button class="toggle-btn" type="button" onclick="toggleMenu()">☰</button>
+    <h2 class="logo">💙 Respira y Sigue</h2>
+    <ul>
+        <li th:classappend="${activo == 'inicio'} ? 'active'"><a th:href="@{/dashboard}"><span>🏠</span> <span class="text">Inicio</span></a></li>
+        <li th:classappend="${activo == 'ejercicios'} ? 'active'"><a th:href="@{/ejercicios}"><span>🫁</span> <span class="text">Ejercicios</span></a></li>
+        <li th:classappend="${activo == 'recursos'} ? 'active'"><a th:href="@{/recursos}"><span>📚</span> <span class="text">Recursos</span></a></li>
+        <li th:classappend="${activo == 'recordatorios'} ? 'active'"><a th:href="@{/recordatorios}"><span>🔔</span> <span class="text">Recordatorios</span></a></li>
+        <li th:classappend="${activo == 'test'} ? 'active'"><a th:href="@{/test-emocional}"><span>💙</span> <span class="text">Test emocional</span></a></li>
+        <li th:classappend="${activo == 'perfil'} ? 'active'"><a th:href="@{/perfil}"><span>👤</span> <span class="text">Perfil</span></a></li>
+        <li class="menu-ayuda" th:classappend="${activo == 'ayuda'} ? 'active'"><a th:href="@{/ayuda}"><span>🆘</span> <span class="text">Necesito ayuda</span></a></li>
+        <li th:if="${usuario != null}">
+            <form method="post" th:action="@{/logout}">
+                <button type="submit" class="menu-salir">
+                    <span>🚪</span> <span class="text">Cerrar sesión</span>
+                </button>
+            </form>
+        </li>
+        <li th:if="${usuario == null}"><a th:href="@{/login}"><span>🔑</span> <span class="text">Iniciar sesión</span></a></li>
+    </ul>
+</aside>
+
+<!-- Mensajes de éxito y de error que llegan después de enviar un formulario -->
+<th:block th:fragment="mensajes">
+    <div class="alerta alerta-ok" th:if="${mensaje}" th:text="${mensaje}">Mensaje de éxito</div>
+    <div class="alerta alerta-error" th:if="${error}" th:text="${error}">Mensaje de error</div>
+    <div class="alerta alerta-error" th:if="${errores}">
+        <ul>
+            <li th:each="e : ${errores}" th:text="${e.value}">Error en un campo</li>
+        </ul>
+    </div>
+</th:block>
+
+<!-- Aviso de seguridad al final de las páginas con sesión -->
+<th:block th:fragment="aviso">
+    <p class="aviso-profesional">
+        💙 Esta app no reemplaza la atención de un profesional de salud mental.
+        Si estás pasando por un momento difícil, <a th:href="@{/ayuda}">aquí encuentras líneas de ayuda</a>.
+    </p>
+</th:block>
+
+<!-- Botón ☰ para abrir y cerrar el menú (el mismo de la versión anterior) -->
+<th:block th:fragment="scriptMenu">
+    <script>
+        function toggleMenu() {
+            document.getElementById("sidebar").classList.toggle("closed");
+        }
+    </script>
+</th:block>
+
+</body>
+</html>

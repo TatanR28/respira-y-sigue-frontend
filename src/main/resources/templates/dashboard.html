@@ -1,86 +1,124 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Panel · Respira y Sigue</title>
-  <link rel="stylesheet" href="../static/css/Dashboard.css" th:href="@{/css/Dashboard.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi panel - Respira y Sigue</title>
+    <link rel="stylesheet" th:href="@{/css/Dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/extras.css}">
 </head>
 <body>
-  <div class="layout">
 
-    <!-- MENÚ LATERAL: reemplázalo por el menú listo (class="active" en Panel) -->
-    <aside class="menu">
-      <a class="menu-logo" href="index.html" th:href="@{/}">Respira y Sigue</a>
-      <nav>
-        <a class="active" href="dashboard.html" th:href="@{/dashboard}">🏠 Panel</a>
-        <a href="#" th:href="@{/ejercicios}">🌬️ Ejercicios</a>
-        <a href="#" th:href="@{/recursos}">📖 Recursos</a>
-        <a href="recordatorios.html" th:href="@{/recordatorios}">⏰ Recordatorios</a>
-        <a href="#" th:href="@{/test-emocional}">📝 Test emocional</a>
-        <a href="perfil.html" th:href="@{/perfil}">👤 Perfil</a>
-      </nav>
-    </aside>
+<div class="dashboard">
 
-    <main class="contenido">
-      <h1>Hola, <span th:text="${usuario.name}">Ana</span></h1>
-      <p class="frase" th:text="${frase}">Respira. Estás exactamente donde necesitas estar.</p>
+    <aside th:replace="~{fragments/comunes :: sidebar('inicio')}"></aside>
 
-      <!-- Progreso semanal -->
-      <section class="tarjeta">
-        <h2>Tu semana</h2>
-        <p>
-          <span th:text="${ejerciciosSemana}">3</span> de
-          <span th:text="${metaSemanal}">5</span> ejercicios
-        </p>
-        <div class="barra">
-          <div class="barra-relleno" style="width: 60%" th:style="'width:' + ${progreso} + '%'"></div>
+    <main class="content">
+
+        <div class="welcome">
+            <h1 th:text="'¡Bienvenido, ' + ${usuario != null ? usuario['name'] : ''} + '! 👋'">¡Bienvenido! 👋</h1>
+            <p>¿Cómo te sientes hoy?</p>
         </div>
-      </section>
 
-      <div class="rejilla">
-        <!-- Ánimo de hoy (reemplaza al selector de ánimo) -->
-        <!-- ASUMIDO: variable ${animoHoy} (número 1 a 5) -->
-        <section class="tarjeta">
-          <h2>Tu ánimo de hoy</h2>
-          <p class="grande">Tu ánimo de hoy: <strong><span th:text="${animoHoy}">4</span> de 5</strong></p>
-        </section>
+        <th:block th:replace="~{fragments/comunes :: mensajes}"></th:block>
 
-        <!-- Racha -->
-        <!-- ASUMIDO: variable ${racha} (número de días) -->
-        <section class="tarjeta">
-          <h2>Racha</h2>
-          <p class="grande">🔥 <span th:text="${racha}">3</span> días seguidos</p>
-        </section>
+        <!-- Cada carita es un formulario pequeño: al tocarla se guarda el ánimo -->
+        <div class="emociones">
+            <form method="post" th:action="@{/animo}" style="display:contents;">
+                <input type="hidden" name="volver" value="/dashboard">
+                <input type="hidden" name="valor" value="1">
+                <button type="submit" class="mood" th:classappend="${animoHoy == 1} ? 'seleccionado'">😔<span>Muy mal</span></button>
+            </form>
+            <form method="post" th:action="@{/animo}" style="display:contents;">
+                <input type="hidden" name="volver" value="/dashboard">
+                <input type="hidden" name="valor" value="2">
+                <button type="submit" class="mood" th:classappend="${animoHoy == 2} ? 'seleccionado'">😕<span>Mal</span></button>
+            </form>
+            <form method="post" th:action="@{/animo}" style="display:contents;">
+                <input type="hidden" name="volver" value="/dashboard">
+                <input type="hidden" name="valor" value="3">
+                <button type="submit" class="mood" th:classappend="${animoHoy == 3} ? 'seleccionado'">😐<span>Regular</span></button>
+            </form>
+            <form method="post" th:action="@{/animo}" style="display:contents;">
+                <input type="hidden" name="volver" value="/dashboard">
+                <input type="hidden" name="valor" value="4">
+                <button type="submit" class="mood" th:classappend="${animoHoy == 4} ? 'seleccionado'">🙂<span>Bien</span></button>
+            </form>
+            <form method="post" th:action="@{/animo}" style="display:contents;">
+                <input type="hidden" name="volver" value="/dashboard">
+                <input type="hidden" name="valor" value="5">
+                <button type="submit" class="mood" th:classappend="${animoHoy == 5} ? 'seleccionado'">😁<span>Muy bien</span></button>
+            </form>
+        </div>
 
-        <!-- Ejercicio sugerido -->
-        <a class="tarjeta enlace" href="#" th:if="${sugerencia}" th:href="${sugerencia.url}">
-          <h2>Te recomendamos</h2>
-          <p class="grande" th:text="${sugerencia.titulo}">Respiración 4-7-8</p>
-        </a>
+        <!-- Después de marcar el ánimo: mensaje y sugerencia -->
+        <div class="resultado-animo" th:if="${resultado}" style="margin:0 0 20px; max-width:none;">
+            <p th:text="${resultado['mensaje']}">Gracias por contarnos cómo te sientes.</p>
+            <a th:if="${resultado['sugerencia']}" class="boton"
+               th:href="@{${resultado['sugerencia']['url']}}"
+               th:text="'Hacer ahora: ' + ${resultado['sugerencia']['titulo']}">Hacer ahora: Respiración 4-7-8</a>
+        </div>
 
-        <!-- Próximo recordatorio -->
-        <section class="tarjeta" th:if="${proximoRecordatorio}">
-          <h2>Próximo recordatorio</h2>
-          <p class="grande">
-            <span th:text="${proximoRecordatorio.icono}">⏰</span>
-            <span th:text="${proximoRecordatorio.titulo}">Respirar</span>
-          </p>
-          <p class="hora" th:text="${proximoRecordatorio.hora}">07:30</p>
-        </section>
-      </div>
+        <div class="resumen-hoy">
+            <span class="pastilla" th:text="'🔥 Racha: ' + ${racha != null ? racha : 0} + ' días'">🔥 Racha: 0 días</span>
+            <span class="pastilla" th:if="${animoHoy != null}" th:text="'💙 Ánimo de hoy: ' + ${animoHoy} + ' / 5'">💙 Ánimo de hoy: 4 / 5</span>
+            <span class="pastilla" th:if="${animoHoy == null}">💙 Aún no registras tu ánimo de hoy</span>
+        </div>
 
-      <!-- Gráfica de 7 barras (opcional) -->
-      <section class="tarjeta">
-        <h2>Últimos 7 días</h2>
-        <div class="grafica">
-          <div class="col" th:each="d : ${historial}">
-            <div class="col-barra" style="height: 60%" th:style="'height:' + ${d.valor * 20} + '%'"></div>
-            <span class="col-dia" th:text="${d.dia}">Lun</span>
-          </div>
-          <!-- Datos de ejemplo para el doble clic (Thymeleaf los quita al correr) -->
-          <th:block th:remove="all">
-            <div class="col"><div class="col-barra" style="height:40%"></div><span class="col-dia">Mar</span></div>
-            <div class="col"><div class="col-barra" style="height:80%"></div><span class="col-dia">Mié</span></div>
-            <div class="col"><div class="col-barra" style="height:60%"></div><span class="col-dia">Jue</span></div>
-            <div class="col"><div class="col-barra" style="height:100%"></div><span class="col-dia">Vie</span></div>
+        <div class="cards">
+
+            <div class="card">
+                <h3>🫁 Ejercicio recomendado</h3>
+                <th:block th:if="${sugerencia != null}">
+                    <p th:text="${sugerencia['titulo']}">Respiración 4-7-8</p>
+                    <a class="btn-home" th:href="@{${sugerencia['url']}}">Comenzar</a>
+                </th:block>
+                <th:block th:if="${sugerencia == null}">
+                    <p>Haz el test emocional de hoy para recibir tu recomendación personalizada.</p>
+                    <a class="btn-home" th:href="@{/test-emocional}">Hacer test de hoy</a>
+                </th:block>
+            </div>
+
+            <div class="card">
+                <h3>💭 Frase del día</h3>
+                <p th:text="'“' + ${frase} + '”'">"Respira, todo pasa."</p>
+            </div>
+
+            <div class="card">
+                <h3>🔔 Próximo recordatorio</h3>
+                <p th:if="${proximoRecordatorio != null}"
+                   th:text="${proximoRecordatorio['icono']} + ' ' + ${proximoRecordatorio['titulo']} + ' — ' + ${proximoRecordatorio['hora']}">💧 Beber agua — 10:00</p>
+                <p th:if="${proximoRecordatorio == null}">No tienes recordatorios activos todavía.</p>
+                <a class="btn-home" th:href="@{/recordatorios}">Ver recordatorios</a>
+            </div>
+
+            <div class="card">
+                <h3>📈 Tu progreso</h3>
+                <p th:text="${ejerciciosSemana} + ' / ' + ${metaSemanal} + ' ejercicios esta semana'">2 / 5 ejercicios esta semana</p>
+                <div class="barra-progreso"><div th:style="'width:' + ${progreso} + '%'" style="width:40%"></div></div>
+                <p th:text="${progreso} + '% completado'">40% completado</p>
+            </div>
+
+        </div>
+
+        <!-- Historial de ánimo de los últimos 7 días -->
+        <div class="card" th:if="${historial != null}">
+            <h3>📊 Tu ánimo esta semana</h3>
+            <div class="grafica">
+                <div class="columna" th:each="d, info : ${historial}" th:classappend="${info.last} ? 'hoy'">
+                    <div class="barra" th:style="'height:' + ${d['valor'] * 20} + '%'"
+                         th:title="${d['valor'] == 0 ? 'Sin registro' : d['valor'] + ' / 5'}"></div>
+                    <span class="dia" th:text="${d['dia']}">lun</span>
+                </div>
+            </div>
+        </div>
+
+        <th:block th:replace="~{fragments/comunes :: aviso}"></th:block>
+
+    </main>
+
+</div>
+
+<th:block th:replace="~{fragments/comunes :: scriptMenu}"></th:block>
+</body>
+</html>

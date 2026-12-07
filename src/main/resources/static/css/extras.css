@@ -1,0 +1,221 @@
+/* =====================================================================
+   extras.css — estilos de lo NUEVO (mensajes, caritas, días, gráfica,
+   favoritos, búsqueda, paginación, ayuda). Usa los mismos colores de
+   la versión Laravel. Se carga DESPUÉS del CSS de cada página.
+   ===================================================================== */
+
+/* Mensajes */
+.alerta { padding: 10px 14px; border-radius: 8px; margin-bottom: 15px; }
+.alerta ul { margin: 0; padding-left: 20px; }
+.alerta-ok { background: #d1e7dd; color: #0f5132; }
+.alerta-error { background: #f8d7da; color: #842029; }
+
+/* Menú: botón de salir y enlace de ayuda */
+.menu-salir { background: none; border: none; padding: 0; cursor: pointer; font: inherit; color: inherit; text-align: left; width: 100%; }
+.menu-ayuda a { font-weight: 600; }
+
+/* Aviso profesional */
+.aviso-profesional { margin-top: 30px; padding: 12px 16px; border-left: 4px solid #89CFF0; background: #F0F9FF; color: #2E4A62; border-radius: 6px; font-size: 14px; }
+.aviso-profesional a { color: #1A4966; font-weight: 600; }
+
+/* Caritas del ánimo (inicio y panel) */
+.animo { background: #ffffff; border: 2px solid #BFE7FA; border-radius: 18px; padding: 25px; margin: 30px auto; max-width: 760px; text-align: center; color: #12354A; }
+.animo h2 { margin-top: 0; }
+.caritas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 15px 0; }
+.caritas input { display: none; }
+.caritas label, .caritas a.carita { font-size: 2rem; text-align: center; padding: 10px 14px; border-radius: 16px; cursor: pointer; border: 2px solid transparent; color: #12354A; text-decoration: none; min-width: 80px; }
+.caritas label span, .caritas a.carita span { display: block; font-size: 14px; margin-top: 4px; }
+.caritas label:hover, .caritas a.carita:hover { background: #F0F9FF; }
+.caritas input:checked + label { border-color: #54AEE7; background: #BFE7FA; }
+.animo textarea { width: 100%; max-width: 520px; min-height: 60px; padding: 10px; border-radius: 10px; border: 1px solid #89CFF0; font: inherit; box-sizing: border-box; }
+.boton { display: inline-block; background: #6BBBEF; color: #ffffff; border: none; padding: 10px 22px; border-radius: 10px; cursor: pointer; font-size: 15px; text-decoration: none; margin-top: 10px; }
+.boton:hover { background: #54AEE7; }
+.boton-secundario { background: #DDF2FF; color: #12354A; }
+.boton-secundario:hover { background: #BFE7FA; }
+.resultado-animo { background: #F0F9FF; border: 2px solid #89CFF0; border-radius: 14px; padding: 18px; margin: 20px auto 0; max-width: 520px; }
+.mood.seleccionado { background: #BFE7FA !important; }
+
+/* Panel: racha, ánimo de hoy y gráfica de 7 días */
+.resumen-hoy { display: flex; gap: 15px; flex-wrap: wrap; margin: 10px 0 20px; }
+.pastilla { background: #DDF2FF; color: #12354A; padding: 8px 14px; border-radius: 20px; font-weight: 600; }
+.grafica { display: flex; align-items: flex-end; gap: 14px; height: 160px; padding: 10px 0; }
+.grafica .columna { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.grafica .barra { width: 100%; max-width: 38px; background: #89CFF0; border-radius: 8px 8px 0 0; min-height: 4px; }
+.grafica .columna.hoy .barra { background: #54AEE7; }
+.grafica .dia { margin-top: 6px; font-size: 13px; color: #5A7285; }
+.barra-progreso { background: #DDF2FF; border-radius: 10px; height: 12px; overflow: hidden; }
+.barra-progreso div { background: #6BBBEF; height: 100%; }
+
+/* Recordatorios: días, correo y botones */
+.dias { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
+.dias label { background: #F0F9FF; border: 1px solid #89CFF0; border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+.chip { display: inline-block; background: #DDF2FF; color: #12354A; border-radius: 10px; padding: 2px 8px; font-size: 12px; margin: 2px 2px 0 0; }
+.reminder-card.pausado { opacity: .55; }
+.acciones-recordatorio { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.boton-icono { background: none; border: none; cursor: pointer; font-size: 18px; }
+
+/* Favoritos, búsqueda y paginación */
+.favorito { background: none; border: none; cursor: pointer; font-size: 22px; color: #54AEE7; }
+.busqueda { display: flex; gap: 8px; margin: 10px 0 20px; flex-wrap: wrap; }
+.busqueda input[type="text"] { flex: 1; min-width: 180px; padding: 10px; border-radius: 10px; border: 1px solid #89CFF0; font: inherit; }
+.racha { background: #DDF2FF; color: #12354A; display: inline-block; padding: 6px 14px; border-radius: 20px; font-weight: 600; margin-bottom: 15px; }
+.paginacion { display: flex; gap: 6px; justify-content: center; margin: 20px 0; flex-wrap: wrap; }
+.paginacion a { padding: 6px 12px; border-radius: 8px; background: #DDF2FF; color: #12354A; text-decoration: none; }
+.paginacion a.actual { background: #54AEE7; color: #ffffff; }
+.recomendados { background: #F0F9FF; border: 2px dashed #89CFF0; border-radius: 14px; padding: 15px; margin-bottom: 20px; }
+.recomendados h2 { margin-top: 0; font-size: 18px; color: #12354A; }
+.texto-largo { white-space: pre-line; }
+.video { position: relative; width: 100%; max-width: 720px; aspect-ratio: 16 / 9; margin: 15px 0; }
+.video iframe { width: 100%; height: 100%; border: 0; border-radius: 12px; }
+.link-volver { display: inline-block; margin-bottom: 15px; color: #1A4966; }
+
+/* Ayuda */
+.linea { background: #ffffff; border: 2px solid #BFE7FA; border-radius: 15px; padding: 18px; margin-bottom: 15px; }
+.linea h3 { margin: 0 0 6px; color: #12354A; }
+.llamar { display: inline-block; margin-top: 8px; background: #6BBBEF; color: #ffffff; padding: 8px 16px; border-radius: 10px; text-decoration: none; font-weight: 600; }
+
+/* Celular */
+@media (max-width: 600px) {
+    .dashboard { flex-direction: column; }
+    .sidebar { width: auto !important; }
+    .content { padding: 20px !important; }
+    .caritas label, .caritas a.carita { min-width: 56px; font-size: 1.6rem; padding: 8px; }
+    .acciones-recordatorio { margin-left: 0; }
+    .reminder-card { flex-wrap: wrap; }
+}
+
+/* Formulario "nuevo recordatorio" */
+.form-nuevo {
+    background: white;
+    border: 2px solid #89CFF0;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+/* Botones que antes eran <button><a></a></button>: ahora son enlaces con la misma clase */
+a.btn-home { display: inline-block; text-decoration: none; }
+
+/* Tarjeta blanca para las páginas de detalle */
+.tarjeta {
+    background: #ffffff;
+    border: 2px solid #BFE7FA;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    color: #12354A;
+}
+.tarjeta h3 { margin-top: 0; }
+.tarjeta select, .tarjeta input[type="number"] {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #89CFF0;
+    font: inherit;
+    margin: 4px 10px 10px 0;
+}
+
+/* Tarjeta de lista + botón de favorito al lado (el corazón queda fuera del enlace) */
+.fila-favorito { display: flex; align-items: center; gap: 8px; }
+.fila-favorito > a { flex: 1; text-decoration: none; color: inherit; }
+.fila-favorito form { margin: 0; }
+.etiqueta { display: inline-block; font-size: 12px; color: #5A7285; margin-top: 4px; }
+
+/* ---------- Test emocional: respuestas como botones separados ---------- */
+.ayuda-pregunta {
+    color: #5A7285;
+    font-size: 14px;
+    margin: -12px 0 14px;
+}
+.opciones-test {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.question-card label.opcion-test {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border: 2px solid #BFE7FA;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #2E4A62;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+.question-card label.opcion-test:hover {
+    border-color: #6BBBEF;
+    background: #F0F9FF;
+}
+.question-card label.opcion-test input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: #2E4A62;
+}
+/* La respuesta elegida queda resaltada */
+.question-card label.opcion-test:has(input:checked) {
+    border-color: #2E4A62;
+    background: #DDF2FF;
+    font-weight: 600;
+}
+
+/* ---------- Resultado del test ---------- */
+.recomendacion-principal {
+    background: #12354A;
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 26px 28px;
+    margin-bottom: 22px;
+}
+.recomendacion-principal h2 { margin: 6px 0 10px; font-size: 26px; color: #ffffff; }
+.recomendacion-principal p { color: #DDF2FF; margin: 0 0 10px; }
+.etiqueta-recomendacion {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #89CFF0 !important;
+}
+.recomendacion-principal .por-que {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+.boton-grande {
+    display: inline-block;
+    font-size: 17px;
+    padding: 13px 24px;
+    margin-top: 6px;
+    background: #89CFF0;
+    color: #12354A !important;
+    font-weight: 700;
+    text-decoration: none;
+}
+.niveles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+.otro-ejercicio {
+    display: block;
+    padding: 12px 14px;
+    margin-top: 8px;
+    border: 1px solid #BFE7FA;
+    border-radius: 10px;
+    color: #12354A;
+    text-decoration: none;
+}
+.otro-ejercicio:hover { background: #F0F9FF; }
+
+/* ---------- Perfil: reporte ---------- */
+.reporte-card { margin-top: 20px; }
+.reporte-card p { color: #5A7285; }
+
+@media (max-width: 600px) {
+    .niveles { grid-template-columns: 1fr; }
+    .recomendacion-principal h2 { font-size: 22px; }
+}

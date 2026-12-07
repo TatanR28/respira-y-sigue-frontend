@@ -1,20 +1,19 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Página no encontrada · Respira y Sigue</title>
-  <link rel="stylesheet" href="../../static/css/404.css" th:href="@{/css/404.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error 404 - Respira y Sigue</title>
+    <link rel="stylesheet" th:href="@{/css/404.css}">
 </head>
 <body>
 
-  <main class="pagina-404">
-    <p class="codigo">404</p>
-    <h1>No encontramos esta página</h1>
-    <p>Puede que el enlace esté roto o que la página ya no exista. Respira, no pasa nada. 🌿</p>
-
-    <a class="btn" href="../index.html" th:href="@{/}">Volver al inicio</a>
-  </main>
+    <div class="error-container">
+        <div class="error-number">Error 404</div>
+        <h1>Página no encontrada</h1>
+        <p>Lo sentimos, la página que buscas no existe o fue movida.</p>
+        <a th:href="@{/dashboard}" class="btn-home">Volver al inicio</a>
+    </div>
 
 </body>
 </html>

@@ -7,6 +7,7 @@ import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -43,6 +44,9 @@ import java.util.Map;
  *
  * Para agregar una pagina o un formulario nuevo, SOLO hay que agregar su ruta
  * en una de las dos listas de abajo (PAGINAS o ACCIONES). No toquen nada mas.
+ *
+ * 3. Descargar un archivo (GET /perfil/reporte): Laravel genera el PDF
+ *    en  GET /api/archivos/reporte  y el puente lo entrega tal cual.
  */
 @Controller
 public class PuenteController {
@@ -169,6 +173,36 @@ public class PuenteController {
             }
             flash.addFlashAttribute("error", "Algo salio mal. Intenta de nuevo en un momento.");
             return "redirect:" + paginaAnterior(request);
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // 3. ARCHIVOS (descargas). Laravel genera el archivo y el puente lo entrega tal cual.
+    // ------------------------------------------------------------------
+    @GetMapping("/perfil/reporte")
+    public ResponseEntity<byte[]> reporte(HttpSession session) {
+        try {
+            ResponseEntity<byte[]> respuesta = api.get()
+                    .uri(URI.create(apiUrl + "/archivos/reporte"))
+                    // JSON primero: asi, si la sesion vencio, Laravel responde 401 en vez de redirigir
+                    .accept(MediaType.APPLICATION_JSON, MediaType.APPLICATION_PDF)
+                    .headers(h -> ponerToken(h, session))
+                    .retrieve()
+                    .toEntity(byte[].class);
+
+            String disposicion = respuesta.getHeaders().getFirst(HttpHeaders.CONTENT_DISPOSITION);
+            return ResponseEntity.ok()
+                    .contentType(MediaType.APPLICATION_PDF)
+                    .header(HttpHeaders.CONTENT_DISPOSITION,
+                            disposicion != null ? disposicion : "attachment; filename=\"reporte-respira-y-sigue.pdf\"")
+                    .body(respuesta.getBody());
+
+        } catch (RestClientResponseException e) {
+            if (e.getStatusCode().value() == 401) {
+                session.removeAttribute(TOKEN);
+                return ResponseEntity.status(HttpStatus.FOUND).location(URI.create("/login")).build();
+            }
+            throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "No se pudo generar el reporte");
         }
     }
 

@@ -1,102 +1,139 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Respira y Sigue</title>
-  <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Respira y Sigue</title>
+    <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="../static/css/extras.css" th:href="@{/css/extras.css}">
 </head>
 <body>
+<header>
+    <nav class="navbar">
+        <div class="logo">Respira y sigue</div>
 
- 
-  <header class="encabezado">
-    <a class="logo" href="#" th:href="@{/}">Respira y Sigue</a>
-    <nav>
-      <a href="#" th:href="@{/login}" th:if="${usuario == null}">Iniciar sesión</a>
-      <a href="#" th:href="@{/registro}" th:if="${usuario == null}">Registrarse</a>
-      <form th:if="${usuario != null}" th:action="@{/logout}" method="post">
-        <button type="submit" class="btn-enlace">Cerrar sesión</button>
-      </form>
+        <ul class="nav-links">
+            <li><a th:href="@{/}">Inicio</a></li>
+            <li><a th:href="@{/test-emocional}">Test emocional</a></li>
+            <li><a th:href="@{/ejercicios}">Ejercicios</a></li>
+            <li><a th:href="@{/ayuda}">Necesito ayuda</a></li>
+        </ul>
+
+        <a th:if="${usuario == null}" th:href="@{/login}" class="btn-login">Iniciar Sesión</a>
+        <a th:if="${usuario != null}" th:href="@{/dashboard}" class="btn-login">Mi panel</a>
     </nav>
-  </header>
+</header>
 
-  <main class="contenedor">
+<main>
 
-   
-    <section class="bienvenida">
-      <img src="../static/imagenes/home.png" th:src="@{/imagenes/home.png}" alt="Bienestar emocional">
-      <h1>Bienestar emocional</h1>
-      <p class="frase" th:text="${frase}">Respira. Estás exactamente donde necesitas estar.</p>
-    </section>
-
-    
-    <p class="alerta alerta-exito" th:if="${mensaje != null}" th:text="${mensaje}">Guardado correctamente</p>
-    <p class="alerta alerta-error" th:if="${error != null}" th:text="${error}">Ocurrió un error</p>
-
-   
-    <section class="animo">
-      <h2>¿Cómo te sientes hoy?</h2>
-
-      <form th:action="@{/animo}" method="post">
-        <div class="caritas">
-          <input type="radio" name="valor" id="animo1" value="1" th:checked="${animoHoy == 1}">
-          <label for="animo1"><span>😔</span><small>Muy mal</small></label>
-
-          <input type="radio" name="valor" id="animo2" value="2" th:checked="${animoHoy == 2}">
-          <label for="animo2"><span>😕</span><small>Mal</small></label>
-
-          <input type="radio" name="valor" id="animo3" value="3" th:checked="${animoHoy == 3}">
-          <label for="animo3"><span>😐</span><small>Normal</small></label>
-
-          <input type="radio" name="valor" id="animo4" value="4" th:checked="${animoHoy == 4}">
-          <label for="animo4"><span>🙂</span><small>Bien</small></label>
-
-          <input type="radio" name="valor" id="animo5" value="5" th:checked="${animoHoy == 5}">
-          <label for="animo5"><span>😁</span><small>Muy bien</small></label>
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Toma un respiro, sigue adelante 💙</h1>
+            <p>
+                Te acompañamos en tu bienestar emocional con
+                herramientas, ejercicios y apoyo para tu día a día.
+            </p>
+            <a th:if="${usuario == null}" th:href="@{/registro}" class="btn-comenzar">Comenzar ahora</a>
+            <a th:if="${usuario != null}" th:href="@{/dashboard}" class="btn-comenzar">Ir a mi panel</a>
         </div>
 
-        <textarea name="nota" rows="3"
-                  placeholder="¿Quieres contarnos por qué? (opcional)"
-                  th:text="${viejo != null ? viejo['nota'] : ''}"></textarea>
-
-        <button type="submit" class="btn">Guardar</button>
-      </form>
-
-     
-      <div class="resultado" th:if="${resultado != null}">
-        <p th:text="${resultado.mensaje}">Gracias por contarnos.</p>
-        <p>
-          Hacer ahora:
-          <a href="#" th:href="${resultado.sugerencia.url}"
-             th:text="${resultado.sugerencia.titulo}">Respiración 4-7-8</a>
-        </p>
-      </div>
+        <div class="hero-image">
+            <img src="../static/imagenes/home.png" th:src="@{/imagenes/home.png}" alt="Bienestar emocional">
+        </div>
     </section>
 
-    
-    <section class="tarjetas">
-      <a class="tarjeta" href="#" th:href="@{/ejercicios}">
-        <span class="icono">🌬️</span>
-        <h3>Respiración</h3>
-        <p>Ejercicios guiados para calmarte.</p>
-      </a>
-      <a class="tarjeta" href="#" th:href="@{/recursos}">
-        <span class="icono">📖</span>
-        <h3>Lecturas</h3>
-        <p>Artículos y videos de apoyo.</p>
-      </a>
-      <a class="tarjeta" href="#" th:href="@{/recordatorios}">
-        <span class="icono">⏰</span>
-        <h3>Recordatorios</h3>
-        <p>Crea pausas a lo largo del día.</p>
-      </a>
-      <a class="tarjeta" href="#" th:href="@{/test-emocional}">
-        <span class="icono">📝</span>
-        <h3>Test emocional</h3>
-        <p>Conoce cómo te sientes.</p>
-      </a>
+    <!-- ¿Cómo te sientes hoy? -->
+    <section class="animo">
+        <h2>¿Cómo te sientes hoy?</h2>
+        <p th:if="${frase}" th:text="'💭 ' + ${frase}">💭 Respira. Estás exactamente donde necesitas estar.</p>
+
+        <th:block th:replace="~{fragments/comunes :: mensajes}"></th:block>
+
+        <!-- Con sesión: formulario para guardar el ánimo -->
+        <form th:if="${usuario != null}" method="post" th:action="@{/animo}">
+            <input type="hidden" name="volver" value="/">
+            <div class="caritas">
+                <input type="radio" name="valor" value="1" id="a1" th:checked="${animoHoy == 1}" required><label for="a1">😔<span>Muy mal</span></label>
+                <input type="radio" name="valor" value="2" id="a2" th:checked="${animoHoy == 2}"><label for="a2">😕<span>Mal</span></label>
+                <input type="radio" name="valor" value="3" id="a3" th:checked="${animoHoy == 3}"><label for="a3">😐<span>Regular</span></label>
+                <input type="radio" name="valor" value="4" id="a4" th:checked="${animoHoy == 4}"><label for="a4">🙂<span>Bien</span></label>
+                <input type="radio" name="valor" value="5" id="a5" th:checked="${animoHoy == 5}"><label for="a5">😁<span>Muy bien</span></label>
+            </div>
+            <textarea name="nota" maxlength="500" placeholder="¿Quieres contarnos por qué? (opcional)"></textarea>
+            <br>
+            <button type="submit" class="boton">Guardar</button>
+        </form>
+
+        <!-- Sin sesión: las caritas llevan a iniciar sesión -->
+        <div th:if="${usuario == null}">
+            <div class="caritas">
+                <a class="carita" th:href="@{/login}">😔<span>Muy mal</span></a>
+                <a class="carita" th:href="@{/login}">😕<span>Mal</span></a>
+                <a class="carita" th:href="@{/login}">😐<span>Regular</span></a>
+                <a class="carita" th:href="@{/login}">🙂<span>Bien</span></a>
+                <a class="carita" th:href="@{/login}">😁<span>Muy bien</span></a>
+            </div>
+            <p>Inicia sesión para guardar cómo te sientes y recibir una sugerencia.</p>
+        </div>
+
+        <!-- Resultado después de guardar -->
+        <div class="resultado-animo" th:if="${resultado}">
+            <p th:text="${resultado['mensaje']}">Gracias por contarnos cómo te sientes.</p>
+            <a th:if="${resultado['sugerencia']}" class="boton"
+               th:href="@{${resultado['sugerencia']['url']}}"
+               th:text="'Hacer ahora: ' + ${resultado['sugerencia']['titulo']}">Hacer ahora: Respiración 4-7-8</a>
+        </div>
     </section>
 
-  </main>
+    <section class="funciones">
+        <h2>¿Qué puedes hacer aquí?</h2>
+
+        <div class="cards">
+            <a class="card" th:href="@{/ejercicios}" style="text-decoration:none; color:inherit;">
+                <h3>🫁</h3>
+                <h4>Ejercicios</h4>
+                <p>Respiración guiada y relajación.</p>
+            </a>
+            <a class="card" th:href="@{/recursos}" style="text-decoration:none; color:inherit;">
+                <h3>📖</h3>
+                <h4>Lecturas</h4>
+                <p>Artículos para reflexionar.</p>
+            </a>
+            <a class="card" th:href="@{/recordatorios}" style="text-decoration:none; color:inherit;">
+                <h3>📝</h3>
+                <h4>Recordatorios</h4>
+                <p>Hábitos positivos diarios.</p>
+            </a>
+            <a class="card" th:href="@{/test-emocional}" style="text-decoration:none; color:inherit;">
+                <h3>😊</h3>
+                <h4>Test emocional</h4>
+                <p>Conoce cómo te sientes hoy.</p>
+            </a>
+            <a class="card" th:href="@{/ayuda}" style="text-decoration:none; color:inherit;">
+                <h3>💙</h3>
+                <h4>Necesito ayuda</h4>
+                <p>Líneas de atención gratuitas, 24 horas.</p>
+            </a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>Respira y Sigue 💙</h3>
+            <p>
+                Un espacio para cuidar tu bienestar emocional,
+                respirar con calma y seguir adelante.
+            </p>
+            <div class="footer-links">
+                <a th:href="@{/}">Inicio</a>
+                <a th:href="@{/ayuda}">Necesito ayuda</a>
+                <a th:href="@{/registro}">Crear cuenta</a>
+            </div>
+            <p>Esta app no reemplaza la atención de un profesional de salud mental.</p>
+            <p class="copyright">© 2026 Respira y Sigue. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</main>
 </body>
 </html>
