@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${seccion['titulo']} + ' - Administración'">Administración</title>
+    <link rel="stylesheet" th:href="@{/css/Dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/extras.css}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside th:replace="~{fragments/comunes :: sidebar('admin')}"></aside>
+
+    <main class="content">
+
+        <a class="link-volver" th:href="@{/admin/{x}(x=${seccion['slug']})}" th:text="'← Volver a ' + ${seccion['titulo']}">← Volver</a>
+
+        <h1 th:text="${registroId == null} ? ('Nuevo ' + ${seccion['singular']}) : ('Editar ' + ${seccion['singular']})">Nuevo</h1>
+
+        <th:block th:replace="~{fragments/comunes :: mensajes}"></th:block>
+
+        <!-- Nuevo → POST /admin/{seccion} · Editar → POST /admin/{seccion}/{id} -->
+        <form class="tarjeta form-admin" method="post"
+              th:action="${registroId == null} ? @{/admin/{x}(x=${seccion['slug']})} : @{/admin/{x}/{id}(x=${seccion['slug']}, id=${registroId})}">
+
+            <!-- Los campos llegan desde Laravel: nombre, etiqueta, tipo, opciones y valor -->
+            <div class="campo-admin" th:each="c : ${campos}"
+                 th:with="v=${viejo != null and viejo[c['nombre']] != null ? viejo[c['nombre']] : c['valor']}">
+
+                <label th:for="${c['nombre']}" th:if="${c['tipo'] != 'checkbox'}">
+                    <span th:text="${c['etiqueta']}">Campo</span>
+                    <span class="obligatorio" th:if="${c['requerido']}">*</span>
+                </label>
+
+                <th:block th:switch="${c['tipo']}">
+                    <textarea th:case="'textarea'" rows="5" th:id="${c['nombre']}" th:name="${c['nombre']}"
+                              th:required="${c['requerido']}" th:text="${v}"></textarea>
+
+                    <select th:case="'select'" th:id="${c['nombre']}" th:name="${c['nombre']}" th:required="${c['requerido']}">
+                        <option value="" th:if="${!c['requerido']}">— Ninguno —</option>
+                        <option th:each="o : ${c['opciones']}" th:value="${o['valor']}" th:text="${o['texto']}"
+                                th:selected="${#strings.toString(v) == o['valor']}">Opción</option>
+                    </select>
+
+                    <label th:case="'checkbox'" class="check-admin">
+                        <input type="checkbox" value="1" th:id="${c['nombre']}" th:name="${c['nombre']}"
+                               th:checked="${viejo != null ? viejo[c['nombre']] != null : c['valor'] == true}">
+                        <span th:text="${c['etiqueta']}">Activo</span>
+                    </label>
+
+                    <input th:case="*" th:id="${c['nombre']}" th:name="${c['nombre']}"
+                           th:attr="type=${c['tipo']},autocomplete=${c['tipo'] == 'password' ? 'new-password' : 'off'}"
+                           th:value="${v}" th:required="${c['requerido']}">
+                </th:block>
+
+                <p class="ayuda-campo" th:if="${c['ayuda'] != null}" th:text="${c['ayuda']}">Ayuda</p>
+                <p class="error-campo" th:if="${errores != null and errores[c['nombre']] != null}"
+                   th:text="${errores[c['nombre']]}">Error</p>
+            </div>
+
+            <div class="acciones-form">
+                <button type="submit" class="boton">Guardar</button>
+                <a class="boton boton-secundario" th:href="@{/admin/{x}(x=${seccion['slug']})}">Cancelar</a>
+            </div>
+        </form>
+
+    </main>
+
+</div>
+
+<th:block th:replace="~{fragments/comunes :: scriptMenu}"></th:block>
+</body>
+</html>

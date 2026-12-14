@@ -71,7 +71,9 @@ public class PuenteController {
             "/recursos", "/recursos/{id}",
             "/recordatorios",
             "/test-emocional", "/test-emocional/resultado/{id}",
-            "/ayuda"
+            "/ayuda",
+            // Administrador (solo usuarios con permiso; Laravel responde 403 a los demas)
+            "/admin", "/admin/{seccion}", "/admin/{seccion}/nuevo", "/admin/{seccion}/{id}/editar"
     })
     public String pagina(HttpServletRequest request, HttpSession session, Model model) {
         String ruta = request.getRequestURI();
@@ -128,7 +130,9 @@ public class PuenteController {
             "/recursos/{id}/favorito",
             "/recordatorios", "/recordatorios/{id}/alternar",
             "/recordatorios/{id}/eliminar", "/recordatorios/{id}/probar",
-            "/test-emocional"
+            "/test-emocional",
+            // Administrador: crear, guardar cambios y eliminar
+            "/admin/{seccion}", "/admin/{seccion}/{id}", "/admin/{seccion}/{id}/eliminar"
     })
     public String accion(HttpServletRequest request, HttpSession session, RedirectAttributes flash) {
         String ruta = request.getRequestURI();

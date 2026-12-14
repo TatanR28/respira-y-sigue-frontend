@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${seccion['titulo']} + ' - Administración'">Administración</title>
+    <link rel="stylesheet" th:href="@{/css/Dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/extras.css}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside th:replace="~{fragments/comunes :: sidebar('admin')}"></aside>
+
+    <main class="content">
+
+        <div class="admin-encabezado">
+            <h1 th:text="${seccion['icono']} + ' ' + ${seccion['titulo']}">👥 Usuarios</h1>
+            <a class="boton" th:href="@{/admin/{x}/nuevo(x=${seccion['slug']})}"
+               th:text="'+ Nuevo ' + ${seccion['singular']}">+ Nuevo</a>
+        </div>
+
+        <nav th:replace="~{fragments/comunes :: adminNav(${seccion['slug']})}"></nav>
+
+        <th:block th:replace="~{fragments/comunes :: mensajes}"></th:block>
+
+        <!-- Buscador -->
+        <form class="busqueda" method="get" th:action="@{/admin/{x}(x=${seccion['slug']})}">
+            <input type="text" name="buscar" placeholder="Buscar..." th:value="${buscar}">
+            <button type="submit" class="boton" style="margin-top:0;">Buscar</button>
+            <a th:if="${!#strings.isEmpty(buscar)}" th:href="@{/admin/{x}(x=${seccion['slug']})}">Quitar búsqueda</a>
+        </form>
+
+        <p class="admin-total" th:text="${total} + (${total == 1} ? ' registro' : ' registros')">0 registros</p>
+
+        <p th:if="${#lists.isEmpty(filas)}">No hay registros para mostrar.</p>
+
+        <!-- Tabla: las columnas llegan desde Laravel, por eso sirve para todas las secciones -->
+        <div class="tabla-admin-contenedor" th:if="${!#lists.isEmpty(filas)}">
+            <table class="tabla-admin">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th th:each="c : ${columnas}" th:text="${c['etiqueta']}">Columna</th>
+                    <th>Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="f : ${filas}">
+                    <td th:text="${f['id']}">1</td>
+                    <td th:each="v : ${f['valores']}" th:text="${v}">valor</td>
+                    <td class="acciones-admin">
+                        <a class="boton-mini" th:href="@{/admin/{x}/{id}/editar(x=${seccion['slug']}, id=${f['id']})}">✏️ Editar</a>
+                        <form method="post" th:action="@{/admin/{x}/{id}/eliminar(x=${seccion['slug']}, id=${f['id']})}"
+                              onsubmit="return confirm('¿Eliminar este registro? Esta acción no se puede deshacer.');">
+                            <button type="submit" class="boton-mini peligro">🗑️ Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Páginas -->
+        <div class="paginacion" th:if="${totalPaginas != null && totalPaginas > 1}">
+            <a th:each="n : ${#numbers.sequence(1, totalPaginas)}"
+               th:href="@{/admin/{x}(x=${seccion['slug']}, page=${n}, buscar=${buscar})}"
+               th:classappend="${n == pagina} ? 'actual'"
+               th:text="${n}">1</a>
+        </div>
+
+    </main>
+
+</div>
+
+<th:block th:replace="~{fragments/comunes :: scriptMenu}"></th:block>
+</body>
+</html>
