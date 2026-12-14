@@ -20,6 +20,8 @@
         <li th:classappend="${activo == 'recordatorios'} ? 'active'"><a th:href="@{/recordatorios}"><span>🔔</span> <span class="text">Recordatorios</span></a></li>
         <li th:classappend="${activo == 'test'} ? 'active'"><a th:href="@{/test-emocional}"><span>💙</span> <span class="text">Test emocional</span></a></li>
         <li th:classappend="${activo == 'perfil'} ? 'active'"><a th:href="@{/perfil}"><span>👤</span> <span class="text">Perfil</span></a></li>
+        <!-- Solo lo ven los administradores -->
+        <li class="menu-admin" th:if="${usuario != null and usuario['esAdmin'] == true}" th:classappend="${activo == 'admin'} ? 'active'"><a th:href="@{/admin}"><span>🛠️</span> <span class="text">Administración</span></a></li>
         <li class="menu-ayuda" th:classappend="${activo == 'ayuda'} ? 'active'"><a th:href="@{/ayuda}"><span>🆘</span> <span class="text">Necesito ayuda</span></a></li>
         <li th:if="${usuario != null}">
             <form method="post" th:action="@{/logout}">
@@ -59,6 +61,15 @@
         }
     </script>
 </th:block>
+
+
+<!-- Menú de secciones del administrador -->
+<nav class="admin-nav" th:fragment="adminNav(actual)">
+    <a th:href="@{/admin}" th:classappend="${actual == 'panel'} ? 'activo'">📊 Panel</a>
+    <a th:each="s : ${secciones}" th:href="@{/admin/{x}(x=${s['slug']})}"
+       th:classappend="${actual == s['slug']} ? 'activo'"
+       th:text="${s['icono']} + ' ' + ${s['titulo']}">👥 Usuarios</a>
+</nav>
 
 </body>
 </html>

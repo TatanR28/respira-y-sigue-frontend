@@ -219,3 +219,50 @@ a.btn-home { display: inline-block; text-decoration: none; }
     .niveles { grid-template-columns: 1fr; }
     .recomendacion-principal h2 { font-size: 22px; }
 }
+
+/* ---------- Administración ---------- */
+.menu-admin a { color: #FFD580 !important; }
+.admin-encabezado { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.admin-encabezado .boton { margin-top: 0; text-decoration: none; }
+.admin-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+.admin-nav a {
+    padding: 8px 14px; border-radius: 20px; border: 1px solid #BFE7FA;
+    background: #ffffff; color: #12354A; text-decoration: none; font-size: 14px;
+}
+.admin-nav a.activo { background: #12354A; color: #ffffff; border-color: #12354A; }
+.admin-tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.admin-tarjeta {
+    display: flex; flex-direction: column; gap: 4px; padding: 18px; border-radius: 14px;
+    background: #ffffff; border: 2px solid #BFE7FA; color: #12354A; text-decoration: none;
+}
+.admin-tarjeta:hover { border-color: #6BBBEF; background: #F0F9FF; }
+.admin-icono { font-size: 26px; }
+.admin-numero { font-size: 28px; }
+.admin-total { color: #5A7285; font-size: 14px; }
+.tabla-admin-contenedor { overflow-x: auto; background: #ffffff; border-radius: 12px; border: 1px solid #BFE7FA; }
+.tabla-admin { width: 100%; border-collapse: collapse; font-size: 14px; color: #12354A; }
+.tabla-admin th { background: #12354A; color: #ffffff; text-align: left; padding: 10px; white-space: nowrap; }
+.tabla-admin td { padding: 10px; border-bottom: 1px solid #DDF2FF; vertical-align: top; }
+.tabla-admin tr:nth-child(even) td { background: #F5FAFF; }
+.tabla-admin td.numero { text-align: right; font-weight: 700; }
+.acciones-admin { display: flex; gap: 6px; flex-wrap: wrap; }
+.acciones-admin form { margin: 0; }
+.boton-mini {
+    display: inline-block; padding: 5px 10px; border-radius: 8px; border: 1px solid #89CFF0;
+    background: #ffffff; color: #12354A; font-size: 13px; text-decoration: none; cursor: pointer; font-family: inherit;
+}
+.boton-mini.peligro { border-color: #E57373; color: #B23B3B; }
+.boton-mini:hover { background: #F0F9FF; }
+.form-admin { max-width: 720px; }
+.campo-admin { margin-bottom: 16px; display: flex; flex-direction: column; gap: 6px; }
+.campo-admin label { font-weight: 600; color: #12354A; }
+.campo-admin input, .campo-admin select, .campo-admin textarea {
+    padding: 10px; border-radius: 8px; border: 1px solid #89CFF0; font: inherit; width: 100%; box-sizing: border-box;
+}
+.campo-admin .check-admin { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.campo-admin .check-admin input { width: 20px; height: 20px; accent-color: #2E4A62; }
+.obligatorio { color: #B23B3B; }
+.ayuda-campo { font-size: 13px; color: #5A7285; margin: 0; }
+.error-campo { font-size: 13px; color: #B23B3B; margin: 0; font-weight: 600; }
+.acciones-form { display: flex; gap: 10px; align-items: center; }
+.acciones-form .boton { margin-top: 0; text-decoration: none; }

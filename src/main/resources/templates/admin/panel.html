@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración - Respira y Sigue</title>
+    <link rel="stylesheet" th:href="@{/css/Dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/extras.css}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside th:replace="~{fragments/comunes :: sidebar('admin')}"></aside>
+
+    <main class="content">
+
+        <h1>🛠️ Administración</h1>
+        <p class="subtitle">Agrega, edita o elimina el contenido de la app.</p>
+
+        <nav th:replace="~{fragments/comunes :: adminNav('panel')}"></nav>
+
+        <th:block th:replace="~{fragments/comunes :: mensajes}"></th:block>
+
+        <!-- Una tarjeta por sección, con cuántos registros tiene -->
+        <div class="admin-tarjetas">
+            <a class="admin-tarjeta" th:each="t : ${tarjetas}" th:href="@{/admin/{x}(x=${t['slug']})}">
+                <span class="admin-icono" th:text="${t['icono']}">👥</span>
+                <strong class="admin-numero" th:text="${t['total']}">0</strong>
+                <span th:text="${t['titulo']}">Usuarios</span>
+            </a>
+        </div>
+
+        <div class="tarjeta">
+            <h3>📈 Actividad de la app</h3>
+            <table class="tabla-admin">
+                <tr th:each="e : ${estadisticas}">
+                    <td th:text="${e['nombre']}">Tests emocionales respondidos</td>
+                    <td class="numero" th:text="${e['valor']}">0</td>
+                </tr>
+            </table>
+        </div>
+
+    </main>
+
+</div>
+
+<th:block th:replace="~{fragments/comunes :: scriptMenu}"></th:block>
+</body>
+</html>
